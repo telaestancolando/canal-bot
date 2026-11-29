@@ -1038,6 +1038,11 @@ def fase_guion():
         except ValueError as ex:
             ultimo = ex
             log("Verificación fallida, corrigiendo solo esas cifras:", ex)
+            if intento < 2 and bot.tiempo_agotado():
+                log("Sin tiempo para más correcciones: quito las frases con esas cifras")
+                g = quitar_cifras(g, str(ex))
+                verificar_av(g, texto)
+                break
             if intento < 2:
                 anterior = g
                 g = normalizar_guion(corregir_guion(g, str(ex), texto))

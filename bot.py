@@ -195,9 +195,9 @@ def llm_respaldo(prompt):
             "messages": [{"role": "system", "content": "Responde únicamente con un objeto JSON válido, sin texto adicional."},
                          {"role": "user", "content": prompt}],
             "response_format": {"type": "json_object"}}
-    for intento in range(4):
+    for intento in range(3):
         try:
-            r = requests.post("https://text.pollinations.ai/openai", json=body, headers=cabeceras, timeout=300)
+            r = requests.post("https://text.pollinations.ai/openai", json=body, headers=cabeceras, timeout=(15, 180))
             if r.status_code == 200:
                 return extraer_json(r.json()["choices"][0]["message"]["content"])
             log("Respaldo LLM", r.status_code, r.text[:160])
@@ -205,6 +205,14 @@ def llm_respaldo(prompt):
             log("Respaldo LLM falló:", str(ex)[:160])
         time.sleep(20 * (intento + 1))
     raise RuntimeError("Ningún modelo de IA responde")
+
+
+INICIO = time.time()
+LIMITE_GUION = 17 * 60  # el trabajo del guion tiene 45 min en GitHub: nunca dejar que se agote
+
+
+def tiempo_agotado():
+    return time.time() - INICIO > LIMITE_GUION
 
 
 def gemini(prompt):
@@ -222,20 +230,26 @@ def gemini(prompt):
                                             "gemini-flash-lite-latest"]
     vistos = []
     for modelo in [m for m in modelos if m and not (m in vistos or vistos.append(m))]:
+        if tiempo_agotado():
+            log("Se acaba el tiempo para el guion: paso directamente al respaldo")
+            break
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
-        for intento in range(3):
+        for intento in range(2):
             try:
-                r = requests.post(url, json=body, timeout=300,
+                r = requests.post(url, json=body, timeout=(15, 150),
                                   headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]})
                 if r.status_code == 200:
                     return extraer_json(r.json()["candidates"][0]["content"]["parts"][0]["text"])
-                log("Gemini", modelo, r.status_code, r.text[:160])
+                log("Gemini", modelo, r.status_code, r.text[:120])
                 if (r.status_code == 429 and "PerDay" in r.text) or r.status_code in (400, 403, 404):
                     break  # cupo diario agotado o modelo no disponible: siguiente modelo
-                time.sleep(65 if r.status_code == 429 else 25 * (intento + 1))  # 503 = saturado: esperar
+                if r.status_code == 503:
+                    time.sleep(15)  # saturado: un reintento corto y, si sigue, otro modelo
+                    continue
+                time.sleep(60 if r.status_code == 429 else 15)
             except (requests.exceptions.RequestException, KeyError, ValueError, IndexError) as ex:
-                log("Gemini", modelo, "falló:", str(ex)[:160])
-                time.sleep(10)
+                log("Gemini", modelo, "falló:", str(ex)[:120])
+                time.sleep(5)
     log("Gemini sin cupo: uso el modelo de respaldo")
     return llm_respaldo(prompt)
 
