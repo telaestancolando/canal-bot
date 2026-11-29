@@ -721,6 +721,70 @@
     "es:Estela de condensación",
     "en:Contrail"
    ]
+  },
+  {
+   "id": "lukla",
+   "titulo": "Lukla: el aeropuerto más peligroso del mundo",
+   "fuentes": [
+    "es:Aeropuerto Tenzing-Hillary",
+    "en:Tenzing–Hillary Airport"
+   ]
+  },
+  {
+   "id": "gibraltar-pista",
+   "titulo": "Gibraltar: la pista que cruza una carretera",
+   "fuentes": [
+    "es:Aeropuerto de Gibraltar",
+    "en:Gibraltar International Airport"
+   ]
+  },
+  {
+   "id": "beluga",
+   "titulo": "Airbus Beluga: el avión ballena",
+   "fuentes": [
+    "es:Airbus Beluga",
+    "en:Airbus Beluga"
+   ]
+  },
+  {
+   "id": "turbulencias",
+   "titulo": "Turbulencias: por qué se mueve el avión",
+   "fuentes": [
+    "es:Turbulencia",
+    "en:Turbulence"
+   ]
+  },
+  {
+   "id": "rayos-aviones",
+   "titulo": "Qué pasa cuando un rayo cae en un avión",
+   "fuentes": [
+    "es:Rayo",
+    "en:Lightning strike"
+   ]
+  },
+  {
+   "id": "vuelo-mas-largo",
+   "titulo": "El vuelo comercial más largo del mundo",
+   "fuentes": [
+    "es:Vuelo sin escalas",
+    "en:Longest flights"
+   ]
+  },
+  {
+   "id": "piloto-automatico",
+   "titulo": "Cómo aterriza un avión solo",
+   "fuentes": [
+    "es:Sistema de aterrizaje instrumental",
+    "en:Autoland"
+   ]
+  },
+  {
+   "id": "aviones-presidenciales",
+   "titulo": "Air Force One: el avión del presidente",
+   "fuentes": [
+    "es:Air Force One",
+    "en:Air Force One"
+   ]
   }
  ],
  "legendarios": [
@@ -810,6 +874,102 @@
    "fuentes": [
     "es:Sikorsky UH-60 Black Hawk",
     "en:Sikorsky UH-60 Black Hawk"
+   ]
+  },
+  {
+   "id": "chinook-dos-rotores",
+   "titulo": "Chinook: cómo vuela un helicóptero con dos rotores",
+   "fuentes": [
+    "es:Boeing CH-47 Chinook",
+    "en:Boeing CH-47 Chinook"
+   ]
+  },
+  {
+   "id": "como-vuela-un-caza",
+   "titulo": "Cómo vuela un avión de caza",
+   "fuentes": [
+    "es:Avión de caza",
+    "en:Fighter aircraft"
+   ]
+  },
+  {
+   "id": "eurofighter",
+   "titulo": "Eurofighter Typhoon: el caza europeo",
+   "fuentes": [
+    "es:Eurofighter Typhoon",
+    "en:Eurofighter Typhoon"
+   ]
+  },
+  {
+   "id": "barrera-sonido",
+   "titulo": "Qué pasa al romper la barrera del sonido",
+   "fuentes": [
+    "es:Barrera del sonido",
+    "en:Sound barrier"
+   ]
+  },
+  {
+   "id": "asiento-eyectable",
+   "titulo": "El asiento eyectable: salir de un caza en un segundo",
+   "fuentes": [
+    "es:Asiento eyectable",
+    "en:Ejection seat"
+   ]
+  },
+  {
+   "id": "catapulta-portaaviones",
+   "titulo": "Despegar de un portaaviones: la catapulta",
+   "fuentes": [
+    "es:Catapulta de portaaviones",
+    "en:Aircraft catapult"
+   ]
+  },
+  {
+   "id": "reabastecimiento-vuelo",
+   "titulo": "Repostar en pleno vuelo",
+   "fuentes": [
+    "es:Reabastecimiento en vuelo",
+    "en:Aerial refueling"
+   ]
+  },
+  {
+   "id": "patrulla-aguila",
+   "titulo": "La Patrulla Águila",
+   "fuentes": [
+    "es:Patrulla Águila",
+    "en:Patrulla Águila"
+   ]
+  },
+  {
+   "id": "tigre-helicoptero",
+   "titulo": "Eurocopter Tigre: el helicóptero de ataque",
+   "fuentes": [
+    "es:Eurocopter Tigre",
+    "en:Eurocopter Tiger"
+   ]
+  },
+  {
+   "id": "nh90",
+   "titulo": "NH90: el helicóptero de transporte",
+   "fuentes": [
+    "es:NHIndustries NH90",
+    "en:NHIndustries NH90"
+   ]
+  },
+  {
+   "id": "a400m",
+   "titulo": "A400M: el avión de transporte militar europeo",
+   "fuentes": [
+    "es:Airbus A400M Atlas",
+    "en:Airbus A400M Atlas"
+   ]
+  },
+  {
+   "id": "f22",
+   "titulo": "F-22 Raptor: el caza invisible",
+   "fuentes": [
+    "es:Lockheed Martin F-22 Raptor",
+    "en:Lockheed Martin F-22 Raptor"
    ]
   }
  ],

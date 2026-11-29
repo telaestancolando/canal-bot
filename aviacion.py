@@ -295,6 +295,16 @@ NORMAS (obligatorias):
 """
 
 
+ESTRUCTURA_ELEGIDA = ""
+ESTRUCTURAS = [
+    "ESTRUCTURA: empieza por el momento crítico (flash-forward: \"a las 02:10 el avión empieza a caer...\"), corta y vuelve al principio para contar cómo se llegó ahí.",
+    "ESTRUCTURA: cronológica minuto a minuto, con la hora en cada tarjeta, como una cuenta atrás hacia el momento crítico.",
+    "ESTRUCTURA: desde la cabina, contado en segunda persona como si el espectador fuera el piloto (\"estás a los mandos...\").",
+    "ESTRUCTURA: los errores en cadena: cada escena es un eslabón (\"primer error...\", \"segundo...\") hasta el desenlace.",
+    "ESTRUCTURA: empieza con un dato o una pregunta que choque (\"un avión perfecto, una tripulación experta... y aun así\") y desvela la historia poco a poco.",
+    "ESTRUCTURA: contado como una investigación: empieza por lo que encontraron los investigadores y reconstruye hacia atrás qué pasó.",
+]
+
 INTERACCION = {
     ("accidente", 1): """INTERACCIÓN (parte 1): termina con suspense y una pregunta ABIERTA al público, sin dar opciones,
 por ejemplo "¿Tú qué crees que falló en esa cabina? Te leo en comentarios; la respuesta, en la parte 2".""",
@@ -308,15 +318,21 @@ GUIA_CATEGORIA = {
 presente y en segunda persona en los momentos clave ("son las 2 de la madrugada, estás a 11.000 metros..."),
 ritmo de thriller, ambientación nocturna o de tormenta si la historia lo permite, frases cortas, la hora en
 tarjetas ("02:10"), lo que se oía y se veía en la cabina según las fuentes, y la causa contada de forma que
-cualquiera la entienda. Cuéntalo como una historia con tensión, en orden: quiénes eran y adónde iban
-(toma "globo" con la ruta), el despegue y el vuelo normal, la primera señal de que algo va mal, la emergencia
+cualquiera la entienda. La PRIMERA escena siempre muestra el avión o helicóptero de la historia en su momento más
+dramático (toma "emergencia", "vuelo" de noche o en tormenta, "motor" en llamas...), nunca el globo. Después
+cuenta la historia: quiénes eran y adónde iban (el "globo" con la ruta es opcional y nunca va primero), el despegue
+y el vuelo normal, la primera señal de que algo va mal, la emergencia
 (tomas "emergencia", "motor" con estado apagado o fuego, tormenta si la hubo), y en la parte de la investigación
 "rayos_x" con la pieza culpable en rojo y tarjetas con las horas clave ("17:42"). Nunca muestres el impacto.""",
     "aerodinamica": """ESTILO PRINCIPIOS DE VUELO: explicación SENCILLA para cualquier persona, sin fórmulas ni palabras
 técnicas sin explicar, con comparaciones de la vida diaria (la mano por la ventanilla del coche, un ventilador...).
 Corto y claro: 50 a 90 segundos. Usa "ala_flujo", "heli_rotor", "heli_estacionario", "rayos_x" y "comparacion".""",
     "general": "ESTILO CURIOSIDAD: un hecho o historia de la aviación contado con ritmo, con el dato más sorprendente al principio.",
-    "legendarios": "ESTILO AVIÓN LEGENDARIO: por qué es especial, su historia y sus récords, con tomas de vuelo espectaculares.",
+    "legendarios": """ESTILO AVIACIÓN MILITAR Y AVIONES LEGENDARIOS: por qué es especial y cómo funciona de verdad, explicado
+fácil (p. ej. cómo un Chinook vuela con dos rotores que giran en sentidos opuestos, cómo gira y acelera un caza),
+con datos de las fuentes y tomas espectaculares. Aeronave: "caza" para cazas, "heli_tandem" para el Chinook,
+"heli_militar" para helicópteros militares y "c130" para aviones de transporte. Usa "rayos_x" para enseñar
+la pieza clave (rotores, motor, alas) y "heli_rotor" o "ala_flujo" para explicar cómo vuela. Sin política.""",
     "supervivencia": "ESTILO SUPERVIVENCIA: historia real con tensión y final de esperanza, centrada en lo que hicieron bien las personas.",
 }
 
@@ -326,6 +342,10 @@ def cuando_siguiente():
 
 
 def escribir_guion(categoria, tema, parte, total, texto, urls, comentarios=None):
+    import random
+    global ESTRUCTURA_ELEGIDA
+    ESTRUCTURA_ELEGIDA = random.choice(ESTRUCTURAS)
+    log("Estructura del vídeo:", ESTRUCTURA_ELEGIDA[:70])
     if total > 1:
         enfoque = tema.get("partes", [None, None])[parte - 1] if "partes" in tema else None
         if categoria == "accidente" and not enfoque:
@@ -350,6 +370,7 @@ unas 150-200 si el tema es sencillo, hasta 440 si es una historia con mucho que 
 de aviones y helicópteros "{CFG['canal']}". Tema: {tema['titulo']}{titulo_parte}. Categoría: {categoria}.
 {serie}
 {GUIA_CATEGORIA.get(categoria, '')}
+{ESTRUCTURA_ELEGIDA if categoria == 'accidente' and parte == 1 else ''}
 {INTERACCION.get((categoria, parte if total > 1 else 0), '')}{publico}
 {NORMAS_AV.format(constantes=json.dumps(CFG['constantes']))}
 FUENTES:
@@ -751,6 +772,13 @@ def preparar_tareas(g, semilla_base):
         e["_frames"] = int(math.ceil((d + 0.45) * FPS))
     esc = g["escenas"]
     esc[-1]["cierre"] = True
+    # la portada (primer fotograma) tiene que ser el avión o helicóptero, nunca el globo ni un diagrama
+    sin_aparato = {"globo", "rayos_x", "ala_flujo"}
+    if g.get("_categoria") != "especial" and (esc[0].get("toma") in sin_aparato or esc[0].get("toma") not in TOMAS_VALIDAS):
+        heli = (g.get("aeronave") or {}).get("modelo", "").startswith("heli")
+        esc[0]["toma"] = "heli_vuelo" if heli else ("emergencia" if g.get("_categoria") == "accidente" else "vuelo")
+        esc[0]["params"] = {"camara": "lateral", "fuego": False}
+        esc[0].pop("puntos", None)
     log(f"Vídeo de {sum(e['_frames'] for e in esc) / FPS:.0f} s")
     import random
     rnd = random.Random(semilla_base)
@@ -797,7 +825,10 @@ def montar_3d(g, dir_frames):
         return res
     import shutil
     largo, corto = S / "video.mp4", S / "corto.mp4"
-    montaje3d.montar(lista("v"), "v", dir_frames, corto, CFG, S / "tmp_montaje", FPS)
+    import random
+    estilo = random.choice(list(montaje3d.ESTILOS_COLOR))
+    log("Estilo de color del vídeo:", estilo)
+    montaje3d.montar(lista("v"), "v", dir_frames, corto, CFG, S / "tmp_montaje", FPS, estilo=estilo)
     shutil.copy(corto, largo)  # el mismo vídeo para YouTube e Instagram
     montaje3d.miniatura(corto, g.get("titulo_youtube", ""), S / "miniatura.png", CFG["colores"]["acento"])
     capitulos, t = [], 0.0

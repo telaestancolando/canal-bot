@@ -132,9 +132,15 @@
   "modo_canal": "aviacion",
   "calendario_aviacion": [
     "accidente",
+    {
+      "manana": "legendarios",
+      "tarde": "general"
+    },
     "accidente",
-    "accidente",
-    "accidente",
+    {
+      "manana": "general",
+      "tarde": "legendarios"
+    },
     "accidente",
     "accidente",
     "accidente"

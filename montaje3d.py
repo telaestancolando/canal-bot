@@ -217,7 +217,16 @@ def unir_segmentos(dir_frames, tarea_id, destino):
     return anclas
 
 
-def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None):
+ESTILOS_COLOR = {
+    "neutro": "",
+    "frio": "colorbalance=bs=0.06:ms=0.03,eq=contrast=1.06:saturation=0.92",
+    "calido": "colorbalance=rs=0.05:ms=0.02:bs=-0.04,eq=contrast=1.05:saturation=1.05",
+    "documental": "eq=contrast=1.12:saturation=0.8:brightness=-0.02",
+    "nocturno": "eq=contrast=1.08:brightness=-0.03,colorbalance=bs=0.08",
+}
+
+
+def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None, estilo="neutro"):
     """escenas: lista de dicts con tarea_id, frames, audio, palabras [(w,t0,t1)], tarjeta,
     etiquetas, tormenta, puntos, comparacion, cierre. Devuelve la ruta del mp4."""
     tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
@@ -238,8 +247,9 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
         base = tmp / f"base_{e['tarea_id']}.mp4"
         anclas = unir_segmentos(dir_frames, e["tarea_id"], base)
         nf = e["frames"]
+        filtro = f"scale={W}:{H}:flags=lanczos" + ("," + ESTILOS_COLOR[estilo] if ESTILOS_COLOR.get(estilo) else "")
         dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(base), "-vf",
-                                f"scale={W}:{H}:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                filtro, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
         tj = e.get("tarjeta") or {}
         clave_tj = (tj.get("etiqueta"), tj.get("titulo"))

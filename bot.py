@@ -813,7 +813,8 @@ def subir_instagram(video_url, caption, media_type="REELS"):
         uid = yo.get("user_id") or yo["id"]
     datos = {"media_type": media_type, "video_url": video_url, "access_token": token}
     if media_type == "REELS":
-        datos.update({"caption": caption[:2200], "share_to_feed": "true"})
+        datos.update({"caption": caption[:2200], "share_to_feed": "true",
+                      "thumb_offset": "1500"})  # portada: el avión del primer plano, no el primer fotograma
     r = requests.post(f"{base}/{uid}/media", data=datos, timeout=120).json()
     if "id" not in r:
         raise RuntimeError(f"Instagram contenedor: {r}")
