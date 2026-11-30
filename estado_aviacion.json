@@ -13,14 +13,10 @@
     "af447",
     "cubana972",
     "spanair-5022",
-    "lamia2933"
+    "lamia2933",
+    "tam3054"
   ],
-  "pendiente": {
-    "categoria": "accidente",
-    "id": "tam3054",
-    "parte": 2,
-    "ig_parte1": "18006476400040045"
-  },
+  "pendiente": null,
   "publicados": [
     {
       "id": "18148838392576431",
@@ -54,14 +50,14 @@
       "categoria": "supervivencia",
       "tema": "andes571",
       "fecha": "2026-11-19T14:53:23.301715",
-      "score": 8
+      "score": 9
     },
     {
       "id": "18136503403747245",
       "categoria": "general",
       "tema": "a320-737",
       "fecha": "2026-11-20T15:33:54.982886",
-      "score": 7
+      "score": 8
     },
     {
       "id": "17955066312049403",
@@ -82,14 +78,14 @@
       "categoria": "accidente",
       "tema": "tenerife-1977",
       "fecha": "2026-11-22T02:39:55.617260",
-      "score": 66
+      "score": 67
     },
     {
       "id": "17968956768208490",
       "categoria": "accidente",
       "tema": "tenerife-1977",
       "fecha": "2026-11-22T14:20:31.475880",
-      "score": 36
+      "score": 40
     },
     {
       "id": "18201355768389185",
@@ -110,42 +106,42 @@
       "categoria": "supervivencia",
       "tema": "aloha243",
       "fecha": "2026-11-24T02:49:38.516822",
-      "score": 84
+      "score": 85
     },
     {
       "id": "18111741980351201",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 788
+      "score": 798
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 156
+      "score": 157
     },
     {
       "id": "18164614423553343",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T02:53:41.124369",
-      "score": 73
+      "score": 74
     },
     {
       "id": "18419059027086561",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T15:11:33.092496",
-      "score": 63
+      "score": 64
     },
     {
       "id": "18656631658011065",
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 117
+      "score": 119
     },
     {
       "id": "18131001826666821",
@@ -159,14 +155,14 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-27T15:00:00.876027",
-      "score": 59
+      "score": 63
     },
     {
       "id": "18434388484145832",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 102
+      "score": 106
     },
     {
       "id": "18081006464488161",
@@ -179,52 +175,62 @@
       "categoria": "accidente",
       "tema": "tam3054",
       "fecha": "2026-11-30T03:50:03.270079"
+    },
+    {
+      "id": "17918470158492358",
+      "categoria": "accidente",
+      "tema": "tam3054",
+      "fecha": "2026-11-30T15:11:34.946509"
     }
   ],
   "comentarios_vistos": [
+    "e6905cfcac2e5743",
+    "37f308026a02c364",
     "7363c13ba3cca19d",
+    "d6eee6697e20e5db",
+    "4f1350ec8c1f8e1c",
+    "88d302aaeab974d2",
     "2cb198adbec71af5",
     "a5f4343e7ed24c00",
-    "156647e4370c205f",
-    "fcdd3f05d1f3a5da",
-    "52be819cd5f2a17e",
-    "4690afab9c45594b",
-    "d6eee6697e20e5db",
-    "bdc3c0c47a34e8a1",
-    "630ffc9336f37ebe",
-    "44e046a9d2a7a2fd",
-    "47c15223f6dbb04a",
-    "f49f8c1b1c5a6f15",
-    "58ecd7c5428c07ac",
-    "13ec118a93dffa6e",
-    "8328a82808a3aeb5",
-    "8ddbbbb9471b7087",
-    "549cc7e7e72f0e33",
-    "5af230cdc693014c",
-    "36cc5fc192476cd5",
-    "bf0037103ccd8df5",
-    "88d302aaeab974d2",
-    "f476923a8d5b4fd1",
-    "f34dee1aed236715",
-    "78f56e73583fe1f5",
-    "dfc286f52beea247",
-    "3b2a09d4358fd879",
-    "66b77d8e28df98b5",
-    "be21680d1a8e6280",
-    "03a4962e299e4d40",
     "364b34f88894aae4",
-    "4f1350ec8c1f8e1c",
-    "75e4558d4070def4",
     "3e6fb1f39e809ddc",
-    "a8aff36d3ee54c17",
-    "175d7087527b704e",
+    "379d65d230630b5f",
+    "bf0037103ccd8df5",
+    "03a4962e299e4d40",
+    "bdc3c0c47a34e8a1",
     "17056e12685ac505",
-    "86291cee628f7cf6",
-    "3f98b31508ab3afd",
-    "39f8bd25e60e00aa",
-    "e6905cfcac2e5743",
+    "8328a82808a3aeb5",
+    "f34dee1aed236715",
     "ac2dff25c7c10252",
-    "17e6b1ccf0ba2c9f"
+    "4690afab9c45594b",
+    "86291cee628f7cf6",
+    "f476923a8d5b4fd1",
+    "fcdd3f05d1f3a5da",
+    "156647e4370c205f",
+    "f49f8c1b1c5a6f15",
+    "39f8bd25e60e00aa",
+    "3b2a09d4358fd879",
+    "dfc286f52beea247",
+    "5af230cdc693014c",
+    "a8aff36d3ee54c17",
+    "3f98b31508ab3afd",
+    "17e6b1ccf0ba2c9f",
+    "aec76d9e53f71648",
+    "13ec118a93dffa6e",
+    "44e046a9d2a7a2fd",
+    "175d7087527b704e",
+    "58ecd7c5428c07ac",
+    "75e4558d4070def4",
+    "630ffc9336f37ebe",
+    "be21680d1a8e6280",
+    "36cc5fc192476cd5",
+    "66b77d8e28df98b5",
+    "47ce762061a71897",
+    "549cc7e7e72f0e33",
+    "47c15223f6dbb04a",
+    "78f56e73583fe1f5",
+    "52be819cd5f2a17e",
+    "8ddbbbb9471b7087"
   ],
   "pedidos": {},
   "peticiones_libres": [
