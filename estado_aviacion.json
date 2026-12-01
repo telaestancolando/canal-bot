@@ -14,14 +14,10 @@
     "cubana972",
     "spanair-5022",
     "lamia2933",
-    "tam3054"
+    "tam3054",
+    "jal123"
   ],
-  "pendiente": {
-    "categoria": "accidente",
-    "id": "jal123",
-    "parte": 2,
-    "ig_parte1": "18115914986180199"
-  },
+  "pendiente": null,
   "publicados": [
     {
       "id": "18148838392576431",
@@ -118,21 +114,21 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 808
+      "score": 812
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 159
+      "score": 160
     },
     {
       "id": "18164614423553343",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T02:53:41.124369",
-      "score": 76
+      "score": 77
     },
     {
       "id": "18419059027086561",
@@ -146,14 +142,14 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 122
+      "score": 124
     },
     {
       "id": "18131001826666821",
       "categoria": "especial",
       "tema": "especial-reto-10k",
       "fecha": "2026-11-27T02:38:42.136258",
-      "score": 29
+      "score": 30
     },
     {
       "id": "18652399018061039",
@@ -167,14 +163,14 @@
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 106
+      "score": 107
     },
     {
       "id": "18081006464488161",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-29T03:01:52.699497",
-      "score": 45
+      "score": 47
     },
     {
       "id": "18006476400040045",
@@ -193,57 +189,64 @@
       "categoria": "accidente",
       "tema": "jal123",
       "fecha": "2026-12-01T03:48:43.177507"
+    },
+    {
+      "id": "17989358262065039",
+      "categoria": "accidente",
+      "tema": "jal123",
+      "fecha": "2026-12-01T15:49:17.453778"
     }
   ],
   "comentarios_vistos": [
-    "4f1350ec8c1f8e1c",
-    "ac2dff25c7c10252",
-    "4690afab9c45594b",
-    "47c15223f6dbb04a",
-    "56b504f7f4711ea9",
-    "156647e4370c205f",
-    "03a4962e299e4d40",
-    "dfc286f52beea247",
-    "37f308026a02c364",
-    "f34dee1aed236715",
-    "8328a82808a3aeb5",
     "86291cee628f7cf6",
-    "f476923a8d5b4fd1",
-    "44e046a9d2a7a2fd",
-    "75e4558d4070def4",
-    "d6eee6697e20e5db",
-    "5af230cdc693014c",
-    "52be819cd5f2a17e",
-    "fcdd3f05d1f3a5da",
-    "aec76d9e53f71648",
-    "36cc5fc192476cd5",
-    "549cc7e7e72f0e33",
-    "8ddbbbb9471b7087",
-    "3f98b31508ab3afd",
-    "a5f4343e7ed24c00",
-    "175d7087527b704e",
-    "88d302aaeab974d2",
-    "be21680d1a8e6280",
-    "bf0037103ccd8df5",
-    "66b77d8e28df98b5",
-    "58ecd7c5428c07ac",
-    "f49f8c1b1c5a6f15",
-    "3b2a09d4358fd879",
-    "17e6b1ccf0ba2c9f",
-    "364b34f88894aae4",
-    "13ec118a93dffa6e",
-    "379d65d230630b5f",
-    "630ffc9336f37ebe",
-    "47ce762061a71897",
-    "17056e12685ac505",
     "7363c13ba3cca19d",
-    "a8aff36d3ee54c17",
+    "4f1350ec8c1f8e1c",
+    "36cc5fc192476cd5",
+    "ac2dff25c7c10252",
+    "66b77d8e28df98b5",
+    "17e6b1ccf0ba2c9f",
+    "47ce762061a71897",
+    "88d302aaeab974d2",
+    "44e046a9d2a7a2fd",
+    "58ecd7c5428c07ac",
     "e6905cfcac2e5743",
+    "47c15223f6dbb04a",
     "78f56e73583fe1f5",
+    "13ec118a93dffa6e",
+    "f49f8c1b1c5a6f15",
+    "5af230cdc693014c",
+    "3f98b31508ab3afd",
+    "03a4962e299e4d40",
+    "37f308026a02c364",
+    "bf0037103ccd8df5",
+    "8ddbbbb9471b7087",
+    "52be819cd5f2a17e",
+    "8328a82808a3aeb5",
     "bdc3c0c47a34e8a1",
+    "19f999ce47a90564",
+    "fcdd3f05d1f3a5da",
+    "630ffc9336f37ebe",
+    "4690afab9c45594b",
+    "156647e4370c205f",
+    "a8aff36d3ee54c17",
     "2cb198adbec71af5",
+    "d6eee6697e20e5db",
+    "56b504f7f4711ea9",
+    "be21680d1a8e6280",
+    "379d65d230630b5f",
+    "3e6fb1f39e809ddc",
+    "175d7087527b704e",
+    "75e4558d4070def4",
+    "a5f4343e7ed24c00",
+    "3b2a09d4358fd879",
+    "f34dee1aed236715",
+    "f476923a8d5b4fd1",
+    "17056e12685ac505",
+    "aec76d9e53f71648",
+    "549cc7e7e72f0e33",
+    "dfc286f52beea247",
     "39f8bd25e60e00aa",
-    "3e6fb1f39e809ddc"
+    "364b34f88894aae4"
   ],
   "pedidos": {},
   "peticiones_libres": [
