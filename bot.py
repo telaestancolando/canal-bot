@@ -861,6 +861,15 @@ def subir_carrusel(urls_imagenes, caption):
         if "id" not in r:
             raise RuntimeError(f"Instagram imagen del carrusel: {r}")
         hijos.append(r["id"])
+    for h in hijos:  # esperar a que Instagram tenga procesada cada foto
+        for _ in range(12):
+            st = requests.get(f"{base}/{h}", params={"fields": "status_code", "access_token": token},
+                              timeout=60).json().get("status_code")
+            if st in ("FINISHED", None):
+                break
+            if st == "ERROR":
+                raise RuntimeError("Instagram no pudo procesar una foto del carrusel")
+            time.sleep(5)
     r = requests.post(f"{base}/{uid}/media", data={"media_type": "CAROUSEL", "children": ",".join(hijos),
                                                    "caption": caption[:2200], "access_token": token}, timeout=120).json()
     if "id" not in r:

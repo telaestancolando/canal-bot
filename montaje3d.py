@@ -265,6 +265,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
                             "-s", f"{W}x{H}", "-r", str(fps), "-i", "-", "-c:v", "libx264", "-preset", "medium",
                             "-crf", "19", "-pix_fmt", "yuv420p", str(video_mudo)], stdin=subprocess.PIPE)
     tarjeta_prev = None
+    ultimo = bytes(W * H * 3)
     rng = random.Random(7)
     for i, e in enumerate(escenas):
         base = tmp / f"base_{e['tarea_id']}.mp4"
@@ -295,7 +296,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
         for f in range(nf):
             raw = dec.stdout.read(W * H * 3)
             if len(raw) < W * H * 3:
-                raw = ultimo if f > 0 else bytes(W * H * 3)
+                raw = ultimo
             ultimo = raw
             t = f / fps
             fr = Image.frombuffer("RGB", (W, H), raw, "raw", "RGB", 0, 1).convert("RGBA")

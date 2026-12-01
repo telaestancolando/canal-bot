@@ -1041,12 +1041,18 @@ def fase_guion():
         registrar_peticiones(estado)
     except Exception as ex:
         log("No se pudieron registrar peticiones:", ex)
-    categoria, tema, parte, total = elegir(estado)
-    log(f"Turno {turno()} · {categoria} · {tema['titulo']} · parte {parte}/{total}")
-    refs = tema["partes_fuentes"][parte - 1] if "partes_fuentes" in tema else tema["fuentes"]
-    texto, urls = reunir_fuentes(refs)
-    if len(texto) < 1500:
-        raise RuntimeError(f"Fuentes insuficientes para {tema['id']}")
+    for _ in range(4):  # si un tema no tiene fuentes suficientes, se salta y se elige otro
+        categoria, tema, parte, total = elegir(estado)
+        log(f"Turno {turno()} · {categoria} · {tema['titulo']} · parte {parte}/{total}")
+        refs = tema["partes_fuentes"][parte - 1] if "partes_fuentes" in tema else tema["fuentes"]
+        texto, urls = reunir_fuentes(refs)
+        if len(texto) >= 1500:
+            break
+        log(f"Fuentes insuficientes para {tema['id']}: lo salto")
+        estado.setdefault("usados", []).append(tema["id"])
+        estado["pendiente"] = None
+    else:
+        raise RuntimeError("No hay fuentes suficientes en varios temas seguidos")
     ultimo = None
     comentarios = []
     if parte > 1 and (estado.get("pendiente") or {}).get("ig_parte1"):
@@ -1165,11 +1171,16 @@ def carrusel_sin_cifras(g, error):
 
 
 def fase_guion_carrusel(estado):
-    categoria, tema, _, _ = elegir(estado, formato="carrusel")
-    log(f"Carrusel · {categoria} · {tema['titulo']}")
-    texto, urls = reunir_fuentes(tema.get("fuentes") or [])
-    if len(texto) < 1200:
-        raise RuntimeError(f"Fuentes insuficientes para {tema['id']}")
+    for _ in range(4):
+        categoria, tema, _, _ = elegir(estado, formato="carrusel")
+        log(f"Carrusel · {categoria} · {tema['titulo']}")
+        texto, urls = reunir_fuentes(tema.get("fuentes") or [])
+        if len(texto) >= 1200:
+            break
+        log(f"Fuentes insuficientes para {tema['id']}: lo salto")
+        estado.setdefault("usados", []).append(tema["id"])
+    else:
+        raise RuntimeError("No hay fuentes suficientes en varios temas seguidos")
     g = escribir_carrusel(categoria, tema, texto)
     try:
         verificar_carrusel(g, texto)
