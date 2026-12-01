@@ -201,6 +201,29 @@ def dibujar_karaoke(lienzo, grupo, t, acento):
         x += aw + esp
 
 
+def dibujar_gancho(lienzo, texto, t, acento):
+    """Texto grande de los 2 primeros segundos (el gancho), centrado, con caja oscura."""
+    import textwrap
+    W, H = lienzo.size
+    s = W / (1080 if H > W else 1920)
+    lineas = textwrap.wrap(texto.upper(), 18 if H > W else 30)[:4]
+    f = fuente("Black", (74 if H > W else 64) * s)
+    d = ImageDraw.Draw(lienzo)
+    alto_l = f.size * 1.18
+    y0 = H * 0.30 - alto_l * len(lineas) / 2
+    a = int(255 * min(1, t / 0.15)) if t < 2.4 else int(255 * max(0, (2.6 - t) / 0.2))
+    caja = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
+    dc = ImageDraw.Draw(caja)
+    ancho = max(d.textlength(l, font=f) for l in lineas) if lineas else 0
+    dc.rounded_rectangle([(W - ancho) / 2 - 34 * s, y0 - 26 * s, (W + ancho) / 2 + 34 * s, y0 + alto_l * len(lineas) + 18 * s],
+                         radius=int(18 * s), fill=(8, 12, 20, int(a * 0.78)))
+    dc.rectangle([(W - ancho) / 2 - 34 * s, y0 + alto_l * len(lineas) + 12 * s, (W + ancho) / 2 + 34 * s,
+                  y0 + alto_l * len(lineas) + 18 * s], fill=hexrgb(acento, a))
+    for k, l in enumerate(lineas):
+        dc.text((W / 2, y0 + k * alto_l), l, font=f, fill=(255, 255, 255, a), anchor="ma")
+    lienzo.alpha_composite(caja)
+
+
 # ---------------------------------------------------------------- montaje
 
 def unir_segmentos(dir_frames, tarea_id, destino):
@@ -336,6 +359,10 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
                 d = ImageDraw.Draw(fr)
                 d.text((W / 2, H * 0.45), cfg.get("usuario_instagram", ""), font=fuente("Black", 64 * s),
                        fill=hexrgb(acento), anchor="mm")
+            if e.get("gancho") and t < 2.6:
+                dibujar_gancho(fr, e["gancho"], t, acento)
+                enc.stdin.write(fr.convert("RGB").tobytes())
+                continue
             for g in grupos:
                 if g[0][1] - 0.05 <= t < (g[-1][2] + 0.25):
                     dibujar_karaoke(fr, g, t, acento)
@@ -387,4 +414,58 @@ def miniatura(video, titulo, destino, acento):
         y += 92
     d.rectangle([48, y - 8, 160, y], fill=hexrgb(acento))
     im.convert("RGB").save(destino)
+    return destino
+
+
+# ---------------------------------------------------------------- carrusel de fotos (1080x1350)
+
+def componer_slide(base_jpg, slide, i, n, cfg, destino):
+    """Una diapositiva del carrusel: fotograma 3D + degradado + título + texto + contador."""
+    import textwrap
+    W, H = 1080, 1350
+    acento = cfg["colores"]["acento"]
+    im = Image.open(base_jpg).convert("RGB").resize((W, H), Image.LANCZOS).convert("RGBA")
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    portada, final = i == 0, i == n - 1
+    inicio = int(H * (0.45 if portada else 0.52))
+    for y in range(inicio, H):
+        a = int(225 * ((y - inicio) / (H - inicio)) ** 0.8)
+        d.line([(0, y), (W, y)], fill=(6, 10, 18, a))
+    for y in range(0, 200):
+        d.line([(0, y), (W, y)], fill=(6, 10, 18, int(120 * (1 - y / 200))))
+    im = Image.alpha_composite(im, capa)
+    d = ImageDraw.Draw(im)
+    d.text((54, 52), " ".join(cfg["canal"].upper()), font=fuente("Black", 24), fill=(255, 255, 255, 235))
+    d.rectangle([54, 88, 96, 93], fill=hexrgb(acento))
+    if not portada:
+        d.text((W - 54, 52), f"{i + 1}/{n}", font=fuente("Bold", 28), fill=(255, 255, 255, 220), anchor="ra")
+    titulo = (slide.get("titulo") or "").strip()
+    texto = (slide.get("texto") or "").strip()
+    if portada:
+        f = fuente("Black", 92)
+        lineas = textwrap.wrap(titulo.upper(), 16)[:5]
+        y = H - 170 - len(lineas) * 104
+        for l in lineas:
+            d.text((60, y), l, font=f, fill=(255, 255, 255, 255))
+            y += 104
+        d.rectangle([60, y + 14, 180, y + 22], fill=hexrgb(acento))
+        d.text((W - 60, H - 70), "DESLIZA  >>", font=fuente("Black", 34), fill=hexrgb(acento), anchor="rs")
+    else:
+        if slide.get("etiqueta"):
+            d.text((60, H - 520), slide["etiqueta"].upper(), font=fuente("Bold", 30), fill=hexrgb(acento))
+        f_t = fuente("Black", 64)
+        lin_t = textwrap.wrap(titulo, 24)[:3]
+        y = H - 470
+        for l in lin_t:
+            d.text((60, y), l, font=f_t, fill=(255, 255, 255, 255))
+            y += 74
+        f_x = fuente("Bold", 38)
+        for l in textwrap.wrap(texto, 44)[:6]:
+            d.text((60, y + 18), l, font=f_x, fill=(225, 231, 238, 255))
+            y += 50
+        if final:
+            d.text((60, H - 110), cfg.get("usuario_instagram", ""), font=fuente("Black", 46), fill=hexrgb(acento))
+            d.text((60, H - 60), "Síguenos y guárdalo para no perderlo", font=fuente("Bold", 30), fill=(255, 255, 255, 230))
+    im.convert("RGB").save(destino, quality=92)
     return destino

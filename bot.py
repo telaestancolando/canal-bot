@@ -847,6 +847,41 @@ def subir_instagram(video_url, caption, media_type="REELS"):
     return pub.get("id")
 
 
+def subir_carrusel(urls_imagenes, caption):
+    """Publica un carrusel de fotos (2-10 imágenes JPEG con URL pública). Devuelve el id de la publicación."""
+    token = os.environ["IG_TOKEN"].strip()
+    base = f"https://graph.facebook.com/{CFG['version_api_instagram']}"
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    if not token.startswith("EAA") or not uid:
+        raise RuntimeError("El carrusel necesita el token EAA y el secret IG_USER_ID")
+    hijos = []
+    for url in urls_imagenes[:10]:
+        r = requests.post(f"{base}/{uid}/media", data={"image_url": url, "is_carousel_item": "true",
+                                                       "access_token": token}, timeout=120).json()
+        if "id" not in r:
+            raise RuntimeError(f"Instagram imagen del carrusel: {r}")
+        hijos.append(r["id"])
+    r = requests.post(f"{base}/{uid}/media", data={"media_type": "CAROUSEL", "children": ",".join(hijos),
+                                                   "caption": caption[:2200], "access_token": token}, timeout=120).json()
+    if "id" not in r:
+        raise RuntimeError(f"Instagram carrusel: {r}")
+    cid = r["id"]
+    for _ in range(30):
+        st = requests.get(f"{base}/{cid}", params={"fields": "status_code", "access_token": token},
+                          timeout=60).json().get("status_code")
+        if st in ("FINISHED", None):
+            break
+        if st == "ERROR":
+            raise RuntimeError("Instagram no pudo procesar el carrusel")
+        time.sleep(5)
+    pub = requests.post(f"{base}/{uid}/media_publish", data={"creation_id": cid, "access_token": token},
+                        timeout=120).json()
+    if "id" not in pub:
+        raise RuntimeError(f"Instagram publicar carrusel: {pub}")
+    log("Carrusel publicado en Instagram:", pub["id"])
+    return pub["id"]
+
+
 def comentar_instagram(media_id, mensaje):
     """Deja un comentario del propio canal en una publicación suya (p. ej. aviso de la parte 2)."""
     token = os.environ["IG_TOKEN"].strip()

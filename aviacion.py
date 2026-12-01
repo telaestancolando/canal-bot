@@ -19,6 +19,7 @@ import sys
 import time
 
 import requests
+from pathlib import Path
 
 import bot
 
@@ -234,17 +235,18 @@ Devuelve JSON: {{"temas": [{{"id": "corto-sin-espacios", "titulo": "título atra
 
 
 # ---------------------------------------------------------------- Elección del tema
-def elegir(estado):
+def elegir(estado, formato="video"):
     """Devuelve (categoria, tema, numero_de_parte, total_de_partes)."""
     pend = estado.get("pendiente")
-    if pend:
+    if pend and formato == "video":
         for t in TEMAS[pend["categoria"]]:
             if t["id"] == pend["id"]:
-                return pend["categoria"], t, pend["parte"], partes_de(pend["categoria"], t)
+                return pend["categoria"], t, pend["parte"], _partes_de_antiguo(pend["categoria"], t)  # termina la serie ya empezada
     dia = CFG["calendario_aviacion"][dt.date.today().weekday()]
     categoria = dia[turno()] if isinstance(dia, dict) else dia
-    if categoria != "accidente":  # los accidentes son el formato estrella: no se cambian
-        categoria = categoria_por_rendimiento(estado, categoria)
+    categoria = categoria_por_rendimiento(estado, categoria)
+    if categoria not in TEMAS:
+        categoria = "accidente"
     usado = lambda t: t["id"] in estado["usados"] or t["id"].rsplit("-", 1)[0] in estado["usados"]
     libres = [t for t in TEMAS[categoria] if not usado(t)]
     if len(libres) <= 2:
@@ -265,6 +267,10 @@ def elegir(estado):
 
 
 def partes_de(categoria, tema):
+    return 1  # desde dic-2026: cada historia en un solo vídeo corto
+
+
+def _partes_de_antiguo(categoria, tema):
     if "partes" in tema:
         return len(tema["partes"])
     return 2 if categoria == "accidente" else 1
@@ -327,6 +333,10 @@ y el vuelo normal, la primera señal de que algo va mal, la emergencia
     "aerodinamica": """ESTILO PRINCIPIOS DE VUELO: explicación SENCILLA para cualquier persona, sin fórmulas ni palabras
 técnicas sin explicar, con comparaciones de la vida diaria (la mano por la ventanilla del coche, un ventilador...).
 Corto y claro: 50 a 90 segundos. Usa "ala_flujo", "heli_rotor", "heli_estacionario", "rayos_x" y "comparacion".""",
+    "mitos": """ESTILO MITO O REALIDAD: plantea un mito muy extendido sobre los aviones (el gancho lo enuncia: "MITO: ..."),
+deja un segundo de intriga y da el veredicto con lo que dicen las fuentes, explicado fácil y con un punto de humor
+ligero y natural (sin hacerse el gracioso). Tarjetas "MITO" y "REALIDAD". Tomas variadas del avión, "rayos_x" para
+enseñar la pieza que lo explica.""",
     "general": "ESTILO CURIOSIDAD: un hecho o historia de la aviación contado con ritmo, con el dato más sorprendente al principio.",
     "legendarios": """ESTILO AVIACIÓN MILITAR Y AVIONES LEGENDARIOS: por qué es especial y cómo funciona de verdad, explicado
 fácil (p. ej. cómo un Chinook vuela con dos rotores que giran en sentidos opuestos, cómo gira y acelera un caza),
@@ -365,8 +375,8 @@ def escribir_guion(categoria, tema, parte, total, texto, urls, comentarios=None)
         publico = ("\nCOMENTARIOS DEL PÚBLICO EN LA PARTE 1 (anónimos): " + json.dumps(comentarios[:40], ensure_ascii=False) +
                    "\nEn la primera o segunda escena, menciona en una frase natural lo que más gente pensaba que había pasado "
                    "(\"muchos en los comentarios pensabais que...\") y luego cuenta lo que dice la investigación. Sin nombres de usuario.\n")
-    p = f"""Escribe el guion de un vídeo vertical de entre 50 segundos y 3 minutos (150-440 palabras de narración:
-unas 150-200 si el tema es sencillo, hasta 440 si es una historia con mucho que contar) para el canal
+    p = f"""Escribe el guion de un vídeo vertical CORTO, de 30 a 60 segundos (90-160 palabras de narración en total),
+para el canal
 de aviones y helicópteros "{CFG['canal']}". Tema: {tema['titulo']}{titulo_parte}. Categoría: {categoria}.
 {serie}
 {GUIA_CATEGORIA.get(categoria, '')}
@@ -386,6 +396,7 @@ Devuelve JSON:
  "hashtags": ["5-8 hashtags de aviación concretos, con #"],
  "pregunta_comentarios": "una pregunta abierta para comentarios (no de elegir opciones), p. ej. '¿Habrías hecho lo mismo en la cabina?'",
  "titulo_post": "gancho para Instagram, 1-2 emojis, máx 80 caracteres",
+ "gancho": "texto grande en pantalla, 4-9 palabras",
  "texto_post": "4-6 frases cortas con emojis como viñetas, el dato más impactante, y al final 'Guárdalo y compártelo con alguien que vuele pronto'",
  "paises": ["códigos ISO3 de los países implicados, o vacío"],
  "calculos": [{{"operacion": "35000 * 0.3048", "resultado": 10668}}],
@@ -423,9 +434,11 @@ motor, tren, cola, estabilizador, fuselaje, rotor, rotor_cola) con un texto de 1
 "comparacion" (opcional, solo aerodinámica): 2 casos con su perfil de ala y ángulo. NO es una pregunta al público.
 Varía las tomas: no repitas la misma dos veces seguidas, y alterna planos generales y de detalle.
 En accidentes: nada de víctimas; el impacto nunca se muestra, se corta antes (emergencia, humo, tormenta).
-5 a 14 escenas de 1 a 3 frases cortas. La primera, con un gancho brutal en los 3 primeros segundos (un dato o
-una frase que obligue a seguir viendo). Hacia la mitad, una frase natural invitando a seguir el canal. La última lleva
-"cierre": true y es {'el gancho de la parte 2' if total > 1 and parte == 1 else 'la pregunta para comentarios'}."""
+4 a 8 escenas de 1 o 2 frases cortas. Cuenta la historia COMPLETA en este único vídeo (sin partes). La primera
+escena engancha en los 2 primeros segundos (un dato o una frase que obligue a seguir viendo). La última lleva
+"cierre": true y es {'el gancho de la parte 2' if total > 1 and parte == 1 else 'la pregunta para comentarios'}.
+"gancho": texto en pantalla para los 2 primeros segundos, de 4 a 9 palabras, que haga imposible no seguir viendo
+(p. ej. "Este avión voló 20 minutos sin nadie consciente", "MITO: abrir la puerta en pleno vuelo"). Cifras, de las fuentes."""
     return bot.gemini(p)
 
 
@@ -521,6 +534,8 @@ def verificar_av(g, texto):
     """Comprueba también las horas y textos de la cronología (sobre una copia)."""
     import copy
     h = copy.deepcopy(g)
+    if h.get("escenas") and h.get("gancho"):
+        h["escenas"][0]["rotulo"] = (h["escenas"][0].get("rotulo", "") + " " + str(h["gancho"])).strip()
     for e in h["escenas"]:
         extra = []
         tj = e.get("tarjeta") or {}
@@ -817,7 +832,8 @@ def montar_3d(g, dir_frames):
     def lista(orient):
         res = []
         for i, e in enumerate(g["escenas"]):
-            res.append({"tarea_id": f"e{i:02}{orient}", "frames": e["_frames"], "audio": S / f"v{i:02}.mp3",
+            res.append({"gancho": g.get("gancho") if i == 0 else None,
+                        "tarea_id": f"e{i:02}{orient}", "frames": e["_frames"], "audio": S / f"v{i:02}.mp3",
                         "palabras": e.get("_palabras"), "tarjeta": e.get("tarjeta"), "etiquetas": e.get("etiquetas"),
                         "tormenta": bool(((g.get("escenario") or {}) | (e.get("escenario") or {})).get("tormenta")),
                         "puntos": e.get("puntos") if e.get("toma") == "globo" else None,
@@ -842,7 +858,7 @@ def montar_3d(g, dir_frames):
 
 
 # ---------------------------------------------------------------- Principal
-MIN_ESCENAS, MIN_PALABRAS, MAX_PALABRAS = 4, 130, 470
+MIN_ESCENAS, MIN_PALABRAS, MAX_PALABRAS = 4, 80, 175
 
 
 def normalizar_guion(g):
@@ -877,7 +893,7 @@ def normalizar_guion(g):
                     e.pop("params", None)
                 escenas.append(e)
     g["escenas"] = escenas
-    for k in ("titulo_youtube", "titulo_post", "texto_post", "descripcion", "pregunta_comentarios"):
+    for k in ("titulo_youtube", "titulo_post", "texto_post", "descripcion", "pregunta_comentarios", "gancho"):
         if not isinstance(g.get(k), str):
             g[k] = " ".join(map(str, g[k])) if isinstance(g.get(k), list) else str(g.get(k) or "")
     if not g["titulo_youtube"]:
@@ -906,7 +922,7 @@ def ampliar_guion(g, texto):
     """Si el guion ha salido corto (o la IA lo ha recortado), se pide completarlo."""
     largo = palabras_guion(g) > MAX_PALABRAS
     p = f"""Este guion (JSON) es DEMASIADO {'LARGO' if largo else 'CORTO'}: tiene {len(g.get('escenas', []))} escenas y {palabras_guion(g)} palabras.
-Tiene que durar entre 50 segundos y 3 minutos: entre 150 y 440 palabras de narración en total, en 5 a 14 escenas.
+Tiene que durar entre 30 y 60 segundos: entre 90 y 160 palabras de narración en total, en 4 a 8 escenas.
 {'Acórtalo quitando lo menos importante' if largo else 'Amplíalo contando la historia completa y con más detalle'}, usando SOLO datos de las FUENTES.
 Mantén el mismo formato JSON y todos los campos (aeronave, escenario, tomas variadas, tarjetas, la última con
 "cierre": true). No anuncies vídeos futuros ni días concretos.
@@ -926,7 +942,7 @@ def recortar_o_aceptar(g):
         esc.pop(-2 if len(esc) > 1 else -1)
     if esc:
         esc[-1]["cierre"] = True
-    if palabras_guion(g) >= 90 and len(esc) >= 3:
+    if palabras_guion(g) >= 60 and len(esc) >= 3:
         log(f"Guion aceptado con {palabras_guion(g)} palabras y {len(esc)} escenas")
         return g
     raise RuntimeError(f"No publico: guion demasiado corto ({palabras_guion(g)} palabras)")
@@ -975,7 +991,7 @@ def quitar_cifras(g, error):
             for m in malas:
                 g[k] = g[k].replace(m, "").replace("  ", " ").strip()
     log(f"Quitadas las frases con cifras sin respaldo: {malas}")
-    if palabras_guion(g) < 90:
+    if palabras_guion(g) < 60:
         raise RuntimeError(f"No publico: sin esas cifras el guion queda demasiado corto ({error})")
     return g
 
@@ -994,6 +1010,15 @@ def video_especial():
 def fase_guion():
     """Elige tema, escribe y verifica el guion, genera las voces y la lista de tomas 3D."""
     estado = leer_estado()
+    if turno() == "tarde" and not video_especial():
+        for cat, lista in estado.get("temas_extra", {}).items():
+            conocidos = {t["id"] for t in TEMAS.get(cat, [])}
+            TEMAS.setdefault(cat, []).extend(t for t in lista if t["id"] not in conocidos)
+        try:
+            actualizar_metricas(estado)
+        except Exception as ex:
+            log("Métricas no disponibles:", ex)
+        return fase_guion_carrusel(estado)
     esp = video_especial()
     if esp:
         log("Hoy toca el vídeo especial:", esp["id"])
@@ -1066,6 +1091,151 @@ def fase_guion():
     log("Guion y voces listos")
 
 
+# ---------------------------------------------------------------- Carrusel de fotos
+def escribir_carrusel(categoria, tema, texto):
+    p = f"""Crea un CARRUSEL de Instagram (7 diapositivas de foto + texto) para el canal de aviación "{CFG['canal']}".
+Tema: {tema['titulo']}. Categoría: {categoria}.
+{NORMAS_AV.format(constantes=json.dumps(CFG['constantes']))}
+FUENTES:
+{texto[:20000]}
+
+Devuelve JSON:
+{{
+ "titulo_post": "gancho para Instagram, 1-2 emojis, máx 80 caracteres",
+ "texto_post": "3-5 frases cortas con emojis como viñetas y al final 'Guárdalo para tenerlo a mano'",
+ "pregunta_comentarios": "pregunta abierta para comentarios (sin opciones)",
+ "hashtags": ["5-8 hashtags de aviación"],
+ "calculos": [],
+ "aeronave": {{"modelo": "uno de: a320, b737, b757, b777, a330, a340, b747, a380, dc10, md80, rj85, atr72, c130, caza, heli_ligero, heli_medio, heli_militar, heli_tandem", "colores": {{"deriva": "#hex"}}, "texto": "nombre del operador en MAYÚSCULAS o CABINA ABIERTA"}},
+ "escenario": {{"terreno": "hierba|campo|selva|mar|montana|nieve|desierto|ciudad", "hora": "dia|atardecer|noche", "tormenta": false}},
+ "diapositivas": [
+   {{"titulo": "PORTADA: frase gancho de 4-9 palabras", "toma": "vuelo", "params": {{"camara": "frontal"}}}},
+   {{"etiqueta": "DATO 1", "titulo": "título corto (máx 6 palabras)", "texto": "explicación de máx 30 palabras", "toma": "rayos_x", "params": {{"pieza": "motor"}}}},
+   {{"etiqueta": "...", "titulo": "...", "texto": "...", "toma": "pista"}},
+   {{"titulo": "CIERRE: una frase final que invite a comentar", "texto": "...", "toma": "viraje"}}
+ ]
+}}
+Exactamente 7 diapositivas: portada, 5 de contenido (un dato o paso por diapositiva, que se entienda sin vídeo) y cierre.
+Cada una con una "toma" de: pista, despegue, aterrizaje, vuelo, viraje, emergencia, motor, rayos_x, cenital, ala_flujo,
+heli_estacionario, heli_vuelo, heli_rotor (helicópteros), con "params" si hace falta (camara, pieza, estado, angulo).
+Varía las tomas. En la portada, siempre el avión o helicóptero (nunca globo ni diagrama).
+{GUIA_CATEGORIA.get(categoria, '')}"""
+    g = bot.gemini(p)
+    if not isinstance(g, dict):
+        raise ValueError("La IA no devolvió un carrusel válido")
+    diapos = [d for d in (g.get("diapositivas") or []) if isinstance(d, dict) and (d.get("titulo") or d.get("texto"))]
+    if len(diapos) < 4:
+        raise ValueError(f"Carrusel con solo {len(diapos)} diapositivas")
+    g["diapositivas"] = diapos[:10]
+    for k in ("titulo_post", "texto_post", "pregunta_comentarios"):
+        g[k] = str(g.get(k) or "")
+    for k in ("hashtags", "calculos"):
+        g[k] = g.get(k) if isinstance(g.get(k), list) else []
+    if not isinstance(g.get("aeronave"), dict):
+        g["aeronave"] = {"modelo": "a320"}
+    if not isinstance(g.get("escenario"), dict):
+        g["escenario"] = {}
+    return g
+
+
+def verificar_carrusel(g, texto):
+    pseudo = {"titulo_youtube": "", "titulo_post": g["titulo_post"], "texto_post": g["texto_post"], "descripcion": "",
+              "calculos": g.get("calculos", []),
+              "escenas": [{"narracion": f"{d.get('titulo', '')}. {d.get('texto', '')}", "rotulo": d.get("etiqueta", "")}
+                          for d in g["diapositivas"]]}
+    bot.verificar(pseudo, texto)
+
+
+def carrusel_sin_cifras(g, error):
+    """Quita las diapositivas (de contenido) con cifras que no se han podido verificar."""
+    import re
+    malas = re.findall(r"'([^']+)'", error.split(":", 1)[-1])
+    tiene = lambda txt: any(m in (txt or "") for m in malas)
+    d = g["diapositivas"]
+    g["diapositivas"] = [x for k, x in enumerate(d) if k in (0, len(d) - 1) or not
+                         (tiene(x.get("titulo")) or tiene(x.get("texto")) or tiene(x.get("etiqueta")))]
+    for x in (g["diapositivas"][0], g["diapositivas"][-1]):
+        for k in ("titulo", "texto", "etiqueta"):
+            if tiene(x.get(k)):
+                x[k] = ""
+    g["texto_post"] = " ".join(f for f in re.split(r"(?<=[.!?…])\s+", g["texto_post"]) if not tiene(f))
+    if tiene(g["titulo_post"]):
+        g["titulo_post"] = "✈️ " + CFG["canal"]
+    return g
+
+
+def fase_guion_carrusel(estado):
+    categoria, tema, _, _ = elegir(estado, formato="carrusel")
+    log(f"Carrusel · {categoria} · {tema['titulo']}")
+    texto, urls = reunir_fuentes(tema.get("fuentes") or [])
+    if len(texto) < 1200:
+        raise RuntimeError(f"Fuentes insuficientes para {tema['id']}")
+    g = escribir_carrusel(categoria, tema, texto)
+    try:
+        verificar_carrusel(g, texto)
+    except ValueError as ex:
+        log("Carrusel: quito las diapositivas con cifras sin respaldo:", ex)
+        g = carrusel_sin_cifras(g, str(ex))
+        verificar_carrusel(g, texto)
+    if len(g["diapositivas"]) < 3:
+        raise RuntimeError("No publico: el carrusel se ha quedado sin contenido verificable")
+    S = bot.SALIDA
+    S.mkdir(exist_ok=True)
+    tareas = []
+    import random
+    rnd = random.Random(abs(hash(tema["id"])))
+    for i, d in enumerate(g["diapositivas"]):
+        toma = d.get("toma") if d.get("toma") in TOMAS_VALIDAS else "vuelo"
+        if i == 0 and toma in ("globo", "rayos_x", "ala_flujo"):
+            toma = "vuelo"
+        params = dict(d.get("params") or {}) if isinstance(d.get("params"), dict) else {}
+        esc = {"sol": rnd.randint(40, 320)}
+        esc.update(g.get("escenario") or {})
+        tareas.append({"id": f"s{i:02}c", "toma": toma, "params": params, "aeronave": g["aeronave"], "escenario": esc,
+                       "frames": 1, "fps": FPS, "ancho": 1080, "alto": 1350, "muestras": 24,
+                       "semilla": rnd.randint(1, 99999)})
+    (S / "tareas.json").write_text(json.dumps(tareas, ensure_ascii=False), encoding="utf-8")
+    (S / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=2), encoding="utf-8")
+    plan = {"formato": "carrusel", "g": g, "categoria": categoria, "tema": tema, "parte": 1, "total": 1,
+            "urls": urls, "estado": estado}
+    (S / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
+    log(f"Carrusel listo: {len(tareas)} diapositivas")
+
+
+def publicar_carrusel(plan, dir_frames):
+    import subprocess, montaje3d
+    g, categoria, tema, urls, estado = (plan[k] for k in ("g", "categoria", "tema", "urls", "estado"))
+    S = bot.SALIDA
+    imagenes = []
+    n = len(g["diapositivas"])
+    for i, d in enumerate(g["diapositivas"]):
+        seg = sorted(Path(dir_frames).glob(f"seg_s{i:02}c_*.mp4"))
+        base = S / f"base_s{i:02}.jpg"
+        if seg:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(seg[0]), "-frames:v", "1", "-q:v", "2",
+                            str(base)], check=True)
+        else:
+            raise RuntimeError(f"Falta el render de la diapositiva {i}")
+        imagenes.append(montaje3d.componer_slide(base, d, i, n, CFG, S / f"diapo_{i + 1:02}.jpg"))
+    if PRUEBA:
+        log("Modo prueba: carrusel creado, no se sube.")
+        return
+    tags_h = " ".join(g.get("hashtags", [])[:8])
+    caption = (f"{g['titulo_post']}\n\n{g['texto_post']}\n\n💬 {g.get('pregunta_comentarios', '')}\n\n"
+               f"🎬 Imágenes recreadas en 3D\n\n{tags_h} {CFG['hashtags']}")
+    etiqueta = f"{dt.date.today():%Y%m%d}-{turno()}-carrusel-{int(time.time())}"
+    url0 = bot.url_publica(imagenes, etiqueta)
+    base_url = url0.rsplit("/", 1)[0]
+    media_id = bot.subir_carrusel([f"{base_url}/{p.name}" for p in imagenes], caption) if os.environ.get("IG_TOKEN") else None
+    if media_id:
+        estado.setdefault("publicados", []).append({"id": media_id, "categoria": f"carrusel_{categoria}", "tema": tema["id"],
+                                                     "fecha": dt.datetime.utcnow().isoformat()})
+        estado["publicados"] = estado["publicados"][-200:]
+    estado.setdefault("usados", []).append(tema["id"])
+    guardar_estado(estado)
+    log("Hecho (carrusel)")
+
+
 def fase_render(worker=0, total=1):
     import subprocess
     subprocess.run([sys.executable, str(bot.RAIZ / "render3d.py"), str(bot.SALIDA / "tareas.json"),
@@ -1074,6 +1244,8 @@ def fase_render(worker=0, total=1):
 
 def fase_publicar(dir_frames=None):
     plan = json.loads((bot.SALIDA / "plan.json").read_text(encoding="utf-8"))
+    if plan.get("formato") == "carrusel":
+        return publicar_carrusel(plan, dir_frames or str(bot.SALIDA / "fotogramas"))
     g, categoria, tema, parte, total, urls, estado = (plan[k] for k in ("g", "categoria", "tema", "parte", "total", "urls", "estado"))
     especial = plan.get("especial", False)
     largo, corto = montar_3d(g, dir_frames or str(bot.SALIDA / "fotogramas"))

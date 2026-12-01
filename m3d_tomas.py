@@ -513,7 +513,7 @@ def _vuelo_generico(tk, nf, fps, rng, modo="vuelo"):
             sc_ = bpy.context.scene
             sc_.frame_set(int(t * fps) + 1)
             return raiz.matrix_world @ Vector((m0[0] + m0[4] * 1.05, m0[1], m0[2]))
-        humo(origen, 0.0, T, nf, fps, color="#7A7E83", tam=max(1.5, L / 14), crec=2.2, cada=1, fuego=True, deriva=(0, 0, 3))
+        humo(origen, 0.0, T, nf, fps, color="#7A7E83", tam=max(1.2, L / 18), crec=1.2, cada=2, fuego=True, deriva=(0, 0, 3))
     return raiz, info, heli
 
 
@@ -957,8 +957,10 @@ def construir(tk):
     sc.frame_end = nf
     E.sin_muestreo_emision()
     # encuadre vertical: lente más abierta
-    if tk["alto"] > tk["ancho"]:
+    if tk["alto"] > tk["ancho"] * 1.5:  # vertical 9:16 (vídeo)
         sc.camera.data.lens *= 0.78 if toma not in ("rayos_x", "pista", "heli_estacionario", "cenital") else 0.55
+    elif tk["alto"] > tk["ancho"]:  # 4:5 (foto de carrusel): el avión más grande en el encuadre
+        sc.camera.data.lens *= 1.1 if toma not in ("rayos_x", "pista", "heli_estacionario", "cenital", "globo") else 0.8
     if heli and toma not in ("globo",):
         sc.render.use_motion_blur = True
         sc.render.motion_blur_shutter = 0.35

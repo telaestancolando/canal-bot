@@ -1038,5 +1038,119 @@
     "en:British Airways Flight 5390"
    ]
   }
+ ],
+ "mitos": [
+  {
+   "id": "mito-puerta",
+   "titulo": "MITO: ¿se puede abrir la puerta del avión en pleno vuelo?",
+   "fuentes": [
+    "es:Presurización de cabina",
+    "en:Cabin pressurization"
+   ]
+  },
+  {
+   "id": "mito-modo-avion",
+   "titulo": "MITO: ¿el móvil puede hacer caer un avión?",
+   "fuentes": [
+    "es:Modo avión",
+    "en:Airplane mode"
+   ]
+  },
+  {
+   "id": "mito-piloto-automatico",
+   "titulo": "MITO: ¿el piloto automático lo hace todo?",
+   "fuentes": [
+    "es:Piloto automático",
+    "en:Autopilot"
+   ]
+  },
+  {
+   "id": "mito-turbulencias",
+   "titulo": "MITO: ¿una turbulencia puede tirar un avión?",
+   "fuentes": [
+    "es:Turbulencia de aire claro",
+    "en:Clear-air turbulence"
+   ]
+  },
+  {
+   "id": "mito-rayos",
+   "titulo": "MITO: ¿un rayo puede derribar un avión?",
+   "fuentes": [
+    "es:Jaula de Faraday",
+    "en:Lightning strike"
+   ]
+  },
+  {
+   "id": "mito-motores",
+   "titulo": "MITO: ¿si fallan los motores el avión cae en picado?",
+   "fuentes": [
+    "es:Planeador",
+    "en:Gliding flight"
+   ]
+  },
+  {
+   "id": "mito-mascarillas",
+   "titulo": "MITO: ¿las mascarillas de oxígeno duran mucho?",
+   "fuentes": [
+    "es:Sistema de oxígeno de emergencia",
+    "en:Emergency oxygen system"
+   ]
+  },
+  {
+   "id": "mito-inodoro",
+   "titulo": "MITO: ¿los aviones vacían el baño en el aire?",
+   "fuentes": [
+    "es:Retrete de avión",
+    "en:Aircraft lavatory"
+   ]
+  },
+  {
+   "id": "mito-agua",
+   "titulo": "MITO: ¿un avión puede posarse en el agua?",
+   "fuentes": [
+    "es:Amaraje",
+    "en:Water landing"
+   ]
+  },
+  {
+   "id": "mito-caja-negra",
+   "titulo": "MITO: ¿la caja negra es negra?",
+   "fuentes": [
+    "es:Registrador de vuelo",
+    "en:Flight recorder"
+   ]
+  },
+  {
+   "id": "mito-alas",
+   "titulo": "MITO: ¿las alas de un avión no se doblan?",
+   "fuentes": [
+    "es:Ala (aeronáutica)",
+    "en:Wing"
+   ]
+  },
+  {
+   "id": "mito-helicoptero-motor",
+   "titulo": "MITO: ¿un helicóptero sin motor cae como una piedra?",
+   "fuentes": [
+    "es:Autorrotación",
+    "en:Autorotation"
+   ]
+  },
+  {
+   "id": "mito-hielo",
+   "titulo": "MITO: ¿el hielo en las alas no importa?",
+   "fuentes": [
+    "es:Engelamiento",
+    "en:Icing conditions"
+   ]
+  },
+  {
+   "id": "mito-asiento-seguro",
+   "titulo": "MITO: ¿hay un asiento más seguro en el avión?",
+   "fuentes": [
+    "es:Seguridad aérea",
+    "en:Aviation safety"
+   ]
+  }
  ]
 }
