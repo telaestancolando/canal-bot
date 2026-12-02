@@ -16,7 +16,8 @@
     "lamia2933",
     "tam3054",
     "jal123",
-    "uberlingen"
+    "uberlingen",
+    "mito-puerta"
   ],
   "pendiente": null,
   "publicados": [
@@ -94,7 +95,7 @@
       "categoria": "supervivencia",
       "tema": "gimli",
       "fecha": "2026-11-23T02:51:44.630085",
-      "score": 89
+      "score": 90
     },
     {
       "id": "18178618855489166",
@@ -115,35 +116,35 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 830
+      "score": 834
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 160
+      "score": 161
     },
     {
       "id": "18164614423553343",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T02:53:41.124369",
-      "score": 77
+      "score": 78
     },
     {
       "id": "18419059027086561",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T15:11:33.092496",
-      "score": 65
+      "score": 67
     },
     {
       "id": "18656631658011065",
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 126
+      "score": 128
     },
     {
       "id": "18131001826666821",
@@ -164,28 +165,28 @@
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 107
+      "score": 108
     },
     {
       "id": "18081006464488161",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-29T03:01:52.699497",
-      "score": 47
+      "score": 48
     },
     {
       "id": "18006476400040045",
       "categoria": "accidente",
       "tema": "tam3054",
       "fecha": "2026-11-30T03:50:03.270079",
-      "score": 81
+      "score": 82
     },
     {
       "id": "17918470158492358",
       "categoria": "accidente",
       "tema": "tam3054",
       "fecha": "2026-11-30T15:11:34.946509",
-      "score": 15
+      "score": 16
     },
     {
       "id": "18115914986180199",
@@ -204,6 +205,12 @@
       "categoria": "accidente",
       "tema": "uberlingen",
       "fecha": "2026-12-02T03:51:33.663413"
+    },
+    {
+      "id": "17969476178983449",
+      "categoria": "carrusel_mitos",
+      "tema": "mito-puerta",
+      "fecha": "2026-12-02T15:30:01.242703"
     }
   ],
   "comentarios_vistos": [
