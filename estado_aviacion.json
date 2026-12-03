@@ -17,7 +17,8 @@
     "tam3054",
     "jal123",
     "uberlingen",
-    "mito-puerta"
+    "mito-puerta",
+    "a380"
   ],
   "pendiente": null,
   "publicados": [
@@ -81,7 +82,7 @@
       "categoria": "accidente",
       "tema": "tenerife-1977",
       "fecha": "2026-11-22T02:39:55.617260",
-      "score": 67
+      "score": 68
     },
     {
       "id": "17968956768208490",
@@ -102,7 +103,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 139
+      "score": 140
     },
     {
       "id": "17908251930353884",
@@ -116,14 +117,14 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 834
+      "score": 848
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 161
+      "score": 162
     },
     {
       "id": "18164614423553343",
@@ -137,7 +138,7 @@
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T15:11:33.092496",
-      "score": 67
+      "score": 68
     },
     {
       "id": "18656631658011065",
@@ -158,7 +159,7 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-27T15:00:00.876027",
-      "score": 64
+      "score": 65
     },
     {
       "id": "18434388484145832",
@@ -179,7 +180,7 @@
       "categoria": "accidente",
       "tema": "tam3054",
       "fecha": "2026-11-30T03:50:03.270079",
-      "score": 82
+      "score": 83
     },
     {
       "id": "17918470158492358",
@@ -192,7 +193,8 @@
       "id": "18115914986180199",
       "categoria": "accidente",
       "tema": "jal123",
-      "fecha": "2026-12-01T03:48:43.177507"
+      "fecha": "2026-12-01T03:48:43.177507",
+      "score": 54
     },
     {
       "id": "17989358262065039",
@@ -211,59 +213,65 @@
       "categoria": "carrusel_mitos",
       "tema": "mito-puerta",
       "fecha": "2026-12-02T15:30:01.242703"
+    },
+    {
+      "id": "18006931185031240",
+      "categoria": "general",
+      "tema": "a380",
+      "fecha": "2026-12-03T04:13:43.513519"
     }
   ],
   "comentarios_vistos": [
-    "75e4558d4070def4",
-    "03a4962e299e4d40",
-    "8ddbbbb9471b7087",
-    "630ffc9336f37ebe",
-    "13ec118a93dffa6e",
-    "bdc3c0c47a34e8a1",
-    "d6eee6697e20e5db",
-    "bf0037103ccd8df5",
-    "39f8bd25e60e00aa",
-    "c0d23289c6227fa9",
-    "7363c13ba3cca19d",
-    "56b504f7f4711ea9",
     "3b2a09d4358fd879",
-    "549cc7e7e72f0e33",
-    "fcdd3f05d1f3a5da",
-    "17e6b1ccf0ba2c9f",
-    "47c15223f6dbb04a",
-    "ac2dff25c7c10252",
     "e6905cfcac2e5743",
-    "a5f4343e7ed24c00",
-    "36cc5fc192476cd5",
-    "f476923a8d5b4fd1",
-    "3f98b31508ab3afd",
-    "f34dee1aed236715",
-    "58ecd7c5428c07ac",
-    "3e6fb1f39e809ddc",
-    "5af230cdc693014c",
-    "f49f8c1b1c5a6f15",
-    "52be819cd5f2a17e",
-    "4690afab9c45594b",
     "be21680d1a8e6280",
-    "dfc286f52beea247",
-    "44e046a9d2a7a2fd",
-    "66b77d8e28df98b5",
-    "aec76d9e53f71648",
-    "17056e12685ac505",
-    "37f308026a02c364",
-    "47ce762061a71897",
-    "175d7087527b704e",
-    "364b34f88894aae4",
-    "86291cee628f7cf6",
-    "78f56e73583fe1f5",
+    "36cc5fc192476cd5",
     "19f999ce47a90564",
-    "379d65d230630b5f",
+    "75e4558d4070def4",
+    "a5f4343e7ed24c00",
+    "17056e12685ac505",
+    "ac2dff25c7c10252",
+    "f49f8c1b1c5a6f15",
+    "156647e4370c205f",
+    "52be819cd5f2a17e",
+    "8ddbbbb9471b7087",
+    "7363c13ba3cca19d",
+    "f476923a8d5b4fd1",
+    "3e6fb1f39e809ddc",
+    "549cc7e7e72f0e33",
+    "44e046a9d2a7a2fd",
+    "47ce762061a71897",
+    "bf0037103ccd8df5",
+    "86291cee628f7cf6",
     "88d302aaeab974d2",
     "a8aff36d3ee54c17",
-    "8328a82808a3aeb5",
-    "156647e4370c205f",
+    "379d65d230630b5f",
+    "58ecd7c5428c07ac",
+    "39f8bd25e60e00aa",
+    "03a4962e299e4d40",
+    "2cb198adbec71af5",
+    "dfc286f52beea247",
+    "56b504f7f4711ea9",
+    "630ffc9336f37ebe",
+    "f34dee1aed236715",
+    "37f308026a02c364",
+    "17e6b1ccf0ba2c9f",
+    "78f56e73583fe1f5",
+    "66b77d8e28df98b5",
+    "3f98b31508ab3afd",
+    "c0d23289c6227fa9",
     "4f1350ec8c1f8e1c",
-    "2cb198adbec71af5"
+    "aec76d9e53f71648",
+    "8328a82808a3aeb5",
+    "364b34f88894aae4",
+    "13ec118a93dffa6e",
+    "d6eee6697e20e5db",
+    "4690afab9c45594b",
+    "fcdd3f05d1f3a5da",
+    "47c15223f6dbb04a",
+    "bdc3c0c47a34e8a1",
+    "5af230cdc693014c",
+    "175d7087527b704e"
   ],
   "pedidos": {},
   "peticiones_libres": [
