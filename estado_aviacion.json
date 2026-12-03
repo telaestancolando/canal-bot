@@ -18,7 +18,8 @@
     "jal123",
     "uberlingen",
     "mito-puerta",
-    "a380"
+    "a380",
+    "airtransat236"
   ],
   "pendiente": null,
   "publicados": [
@@ -103,7 +104,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 140
+      "score": 141
     },
     {
       "id": "17908251930353884",
@@ -117,14 +118,14 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 848
+      "score": 855
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 162
+      "score": 163
     },
     {
       "id": "18164614423553343",
@@ -145,7 +146,7 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 128
+      "score": 129
     },
     {
       "id": "18131001826666821",
@@ -200,7 +201,8 @@
       "id": "17989358262065039",
       "categoria": "accidente",
       "tema": "jal123",
-      "fecha": "2026-12-01T15:49:17.453778"
+      "fecha": "2026-12-01T15:49:17.453778",
+      "score": 4
     },
     {
       "id": "18459680305125730",
@@ -219,6 +221,12 @@
       "categoria": "general",
       "tema": "a380",
       "fecha": "2026-12-03T04:13:43.513519"
+    },
+    {
+      "id": "18091302791706188",
+      "categoria": "carrusel_supervivencia",
+      "tema": "airtransat236",
+      "fecha": "2026-12-03T15:30:27.854519"
     }
   ],
   "comentarios_vistos": [
