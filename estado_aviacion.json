@@ -20,7 +20,8 @@
     "mito-puerta",
     "a380",
     "airtransat236",
-    "perdida-1"
+    "perdida-1",
+    "747"
   ],
   "pendiente": null,
   "publicados": [
@@ -105,7 +106,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 142
+      "score": 143
     },
     {
       "id": "17908251930353884",
@@ -119,7 +120,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 860
+      "score": 864
     },
     {
       "id": "18111275380958470",
@@ -161,14 +162,14 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-27T15:00:00.876027",
-      "score": 65
+      "score": 66
     },
     {
       "id": "18434388484145832",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 108
+      "score": 109
     },
     {
       "id": "18081006464488161",
@@ -196,7 +197,7 @@
       "categoria": "accidente",
       "tema": "jal123",
       "fecha": "2026-12-01T03:48:43.177507",
-      "score": 54
+      "score": 55
     },
     {
       "id": "17989358262065039",
@@ -216,25 +217,34 @@
       "id": "17969476178983449",
       "categoria": "carrusel_mitos",
       "tema": "mito-puerta",
-      "fecha": "2026-12-02T15:30:01.242703"
+      "fecha": "2026-12-02T15:30:01.242703",
+      "score": 1
     },
     {
       "id": "18006931185031240",
       "categoria": "general",
       "tema": "a380",
-      "fecha": "2026-12-03T04:13:43.513519"
+      "fecha": "2026-12-03T04:13:43.513519",
+      "score": 12
     },
     {
       "id": "18091302791706188",
       "categoria": "carrusel_supervivencia",
       "tema": "airtransat236",
-      "fecha": "2026-12-03T15:30:27.854519"
+      "fecha": "2026-12-03T15:30:27.854519",
+      "score": 3
     },
     {
       "id": "18120550772277668",
       "categoria": "aerodinamica",
       "tema": "perdida-1",
       "fecha": "2026-12-04T03:45:37.083502"
+    },
+    {
+      "id": "18111286805290186",
+      "categoria": "carrusel_general",
+      "tema": "747",
+      "fecha": "2026-12-05T14:11:02.976523"
     }
   ],
   "comentarios_vistos": [
