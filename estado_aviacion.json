@@ -21,7 +21,8 @@
     "a380",
     "airtransat236",
     "perdida-1",
-    "747"
+    "747",
+    "mito-modo-avion"
   ],
   "pendiente": null,
   "publicados": [
@@ -120,7 +121,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 864
+      "score": 866
     },
     {
       "id": "18111275380958470",
@@ -148,7 +149,7 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 129
+      "score": 130
     },
     {
       "id": "18131001826666821",
@@ -162,21 +163,21 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-27T15:00:00.876027",
-      "score": 66
+      "score": 67
     },
     {
       "id": "18434388484145832",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 109
+      "score": 110
     },
     {
       "id": "18081006464488161",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-29T03:01:52.699497",
-      "score": 48
+      "score": 49
     },
     {
       "id": "18006476400040045",
@@ -238,66 +239,73 @@
       "id": "18120550772277668",
       "categoria": "aerodinamica",
       "tema": "perdida-1",
-      "fecha": "2026-12-04T03:45:37.083502"
+      "fecha": "2026-12-04T03:45:37.083502",
+      "score": 27
     },
     {
       "id": "18111286805290186",
       "categoria": "carrusel_general",
       "tema": "747",
       "fecha": "2026-12-05T14:11:02.976523"
+    },
+    {
+      "id": "18137491978668880",
+      "categoria": "mitos",
+      "tema": "mito-modo-avion",
+      "fecha": "2026-12-06T02:43:34.139392"
     }
   ],
   "comentarios_vistos": [
-    "39f8bd25e60e00aa",
-    "36cc5fc192476cd5",
-    "bdc3c0c47a34e8a1",
-    "66b77d8e28df98b5",
-    "156647e4370c205f",
-    "f34dee1aed236715",
-    "58ecd7c5428c07ac",
-    "19f999ce47a90564",
-    "47c15223f6dbb04a",
-    "17056e12685ac505",
-    "4f1350ec8c1f8e1c",
-    "4690afab9c45594b",
-    "3e6fb1f39e809ddc",
-    "e6905cfcac2e5743",
-    "78f56e73583fe1f5",
-    "86291cee628f7cf6",
-    "2cb198adbec71af5",
-    "56b504f7f4711ea9",
-    "5af230cdc693014c",
-    "be21680d1a8e6280",
-    "52be819cd5f2a17e",
-    "75e4558d4070def4",
-    "aec76d9e53f71648",
-    "3f98b31508ab3afd",
-    "175d7087527b704e",
-    "fcdd3f05d1f3a5da",
-    "a8aff36d3ee54c17",
-    "13ec118a93dffa6e",
-    "d6eee6697e20e5db",
-    "3b2a09d4358fd879",
-    "ac2dff25c7c10252",
     "03a4962e299e4d40",
-    "630ffc9336f37ebe",
-    "bf0037103ccd8df5",
-    "7363c13ba3cca19d",
-    "dfc286f52beea247",
-    "f476923a8d5b4fd1",
-    "37f308026a02c364",
+    "3e6fb1f39e809ddc",
+    "4f1350ec8c1f8e1c",
+    "3f98b31508ab3afd",
+    "19f999ce47a90564",
     "f49f8c1b1c5a6f15",
-    "549cc7e7e72f0e33",
+    "dfc286f52beea247",
+    "36cc5fc192476cd5",
     "8ddbbbb9471b7087",
-    "a5f4343e7ed24c00",
-    "47ce762061a71897",
-    "88d302aaeab974d2",
     "44e046a9d2a7a2fd",
-    "379d65d230630b5f",
-    "c0d23289c6227fa9",
-    "364b34f88894aae4",
+    "58ecd7c5428c07ac",
+    "17056e12685ac505",
+    "4690afab9c45594b",
+    "47ce762061a71897",
+    "13ec118a93dffa6e",
     "8328a82808a3aeb5",
-    "17e6b1ccf0ba2c9f"
+    "17e6b1ccf0ba2c9f",
+    "379d65d230630b5f",
+    "7363c13ba3cca19d",
+    "88d302aaeab974d2",
+    "e6905cfcac2e5743",
+    "86291cee628f7cf6",
+    "c0d23289c6227fa9",
+    "37f308026a02c364",
+    "aec76d9e53f71648",
+    "fcdd3f05d1f3a5da",
+    "364b34f88894aae4",
+    "ac2dff25c7c10252",
+    "3b2a09d4358fd879",
+    "a8aff36d3ee54c17",
+    "be21680d1a8e6280",
+    "d6eee6697e20e5db",
+    "47c15223f6dbb04a",
+    "156647e4370c205f",
+    "175d7087527b704e",
+    "2cb198adbec71af5",
+    "f476923a8d5b4fd1",
+    "a5f4343e7ed24c00",
+    "78f56e73583fe1f5",
+    "5af230cdc693014c",
+    "39f8bd25e60e00aa",
+    "52be819cd5f2a17e",
+    "549cc7e7e72f0e33",
+    "56b504f7f4711ea9",
+    "66b77d8e28df98b5",
+    "630ffc9336f37ebe",
+    "75e4558d4070def4",
+    "bf0037103ccd8df5",
+    "bdc3c0c47a34e8a1",
+    "f34dee1aed236715"
   ],
   "pedidos": {},
   "peticiones_libres": [
