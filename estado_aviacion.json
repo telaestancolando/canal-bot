@@ -22,7 +22,8 @@
     "airtransat236",
     "perdida-1",
     "747",
-    "mito-modo-avion"
+    "mito-modo-avion",
+    "mito-piloto-automatico"
   ],
   "pendiente": null,
   "publicados": [
@@ -121,7 +122,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 866
+      "score": 871
     },
     {
       "id": "18111275380958470",
@@ -253,6 +254,12 @@
       "categoria": "mitos",
       "tema": "mito-modo-avion",
       "fecha": "2026-12-06T02:43:34.139392"
+    },
+    {
+      "id": "17966268639250462",
+      "categoria": "carrusel_mitos",
+      "tema": "mito-piloto-automatico",
+      "fecha": "2026-12-06T14:07:29.348415"
     }
   ],
   "comentarios_vistos": [
