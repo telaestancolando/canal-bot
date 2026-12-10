@@ -1152,5 +1152,167 @@
     "en:Aviation safety"
    ]
   }
+ ],
+ "empresas": [
+  {
+   "id": "emp-boeing",
+   "titulo": "Boeing: de un hangar de madera al avión más famoso del mundo",
+   "fuentes": [
+    "es:Boeing",
+    "en:Boeing"
+   ]
+  },
+  {
+   "id": "emp-airbus",
+   "titulo": "Airbus: cómo Europa se unió para plantar cara a Boeing",
+   "fuentes": [
+    "es:Airbus",
+    "en:Airbus"
+   ]
+  },
+  {
+   "id": "emp-ryanair",
+   "titulo": "Ryanair: cómo nació la aerolínea de los vuelos a 10 euros",
+   "fuentes": [
+    "es:Ryanair",
+    "en:Ryanair"
+   ]
+  },
+  {
+   "id": "emp-iberia",
+   "titulo": "Iberia: la historia de la aerolínea de bandera de España",
+   "fuentes": [
+    "es:Iberia (aerolínea)",
+    "en:Iberia (airline)"
+   ]
+  },
+  {
+   "id": "emp-panam",
+   "titulo": "Pan Am: la aerolínea más glamurosa de la historia y por qué desapareció",
+   "fuentes": [
+    "es:Pan American World Airways",
+    "en:Pan Am"
+   ]
+  },
+  {
+   "id": "emp-lockheed",
+   "titulo": "Lockheed: los inventores de los aviones espía y los cazas invisibles",
+   "fuentes": [
+    "es:Lockheed Corporation",
+    "en:Lockheed Corporation"
+   ]
+  },
+  {
+   "id": "emp-embraer",
+   "titulo": "Embraer: el fabricante brasileño que conquistó los vuelos regionales",
+   "fuentes": [
+    "es:Embraer",
+    "en:Embraer"
+   ]
+  },
+  {
+   "id": "emp-southwest",
+   "titulo": "Southwest: la aerolínea que inventó el low cost",
+   "fuentes": [
+    "es:Southwest Airlines",
+    "en:Southwest Airlines"
+   ]
+  },
+  {
+   "id": "emp-emirates",
+   "titulo": "Emirates: de dos aviones alquilados a la mayor flota de A380",
+   "fuentes": [
+    "es:Emirates (aerolínea)",
+    "en:Emirates (airline)"
+   ]
+  },
+  {
+   "id": "emp-rollsroyce",
+   "titulo": "Rolls-Royce: los motores que mueven medio mundo",
+   "fuentes": [
+    "es:Rolls-Royce plc",
+    "en:Rolls-Royce plc"
+   ]
+  },
+  {
+   "id": "emp-sikorsky",
+   "titulo": "Sikorsky: el hombre que inventó el helicóptero moderno",
+   "fuentes": [
+    "es:Sikorsky Aircraft",
+    "en:Sikorsky"
+   ]
+  },
+  {
+   "id": "emp-airbusheli",
+   "titulo": "Airbus Helicopters: el mayor fabricante de helicópteros del mundo",
+   "fuentes": [
+    "es:Airbus Helicopters",
+    "en:Airbus Helicopters"
+   ]
+  },
+  {
+   "id": "emp-cessna",
+   "titulo": "Cessna: la avioneta más fabricada de la historia",
+   "fuentes": [
+    "es:Cessna",
+    "en:Cessna"
+   ]
+  },
+  {
+   "id": "emp-antonov",
+   "titulo": "Antonov: los creadores de los aviones más grandes jamás construidos",
+   "fuentes": [
+    "es:Antonov (empresa)",
+    "en:Antonov"
+   ]
+  },
+  {
+   "id": "emp-klm",
+   "titulo": "KLM: la aerolínea más antigua que sigue volando con su nombre",
+   "fuentes": [
+    "es:KLM",
+    "en:KLM"
+   ]
+  },
+  {
+   "id": "emp-avianca",
+   "titulo": "Avianca: la aerolínea más antigua de América",
+   "fuentes": [
+    "es:Avianca",
+    "en:Avianca"
+   ]
+  },
+  {
+   "id": "emp-dassault",
+   "titulo": "Dassault: los fabricantes del Rafale y el Mirage",
+   "fuentes": [
+    "es:Dassault Aviation",
+    "en:Dassault Aviation"
+   ]
+  },
+  {
+   "id": "emp-bell",
+   "titulo": "Bell: los helicópteros que marcaron la guerra de Vietnam",
+   "fuentes": [
+    "es:Bell Textron",
+    "en:Bell Textron"
+   ]
+  },
+  {
+   "id": "emp-latam",
+   "titulo": "LATAM: cómo nació la mayor aerolínea de Sudamérica",
+   "fuentes": [
+    "es:LATAM Airlines Group",
+    "en:LATAM Airlines Group"
+   ]
+  },
+  {
+   "id": "emp-ge",
+   "titulo": "General Electric: los motores a reacción más vendidos",
+   "fuentes": [
+    "es:GE Aerospace",
+    "en:GE Aerospace"
+   ]
+  }
  ]
 }

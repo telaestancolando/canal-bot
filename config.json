@@ -133,31 +133,43 @@
   "calendario_aviacion": [
     {
       "manana": "accidente",
-      "tarde": "mitos"
+      "tarde": "mitos",
+      "noche": "empresas"
     },
     {
-      "manana": "mitos",
-      "tarde": "accidente"
+      "manana": "aerodinamica",
+      "tarde": "empresas",
+      "noche": "accidente"
     },
     {
       "manana": "legendarios",
-      "tarde": "general"
+      "tarde": "accidente",
+      "noche": "empresas"
     },
     {
       "manana": "accidente",
-      "tarde": "legendarios"
+      "tarde": "legendarios",
+      "noche": "mitos"
+    },
+    {
+      "manana": "aerodinamica",
+      "tarde": "accidente",
+      "noche": "legendarios"
+    },
+    {
+      "manana": "accidente",
+      "tarde": "aerodinamica",
+      "noche": "empresas"
     },
     {
       "manana": "general",
-      "tarde": "accidente"
-    },
-    {
-      "manana": "accidente",
-      "tarde": "mitos"
-    },
-    {
-      "manana": "legendarios",
-      "tarde": "general"
+      "tarde": "mitos",
+      "noche": "accidente"
     }
+  ],
+  "voces": [
+    "es-MX-JorgeNeural",
+    "es-ES-AlvaroNeural",
+    "es-US-AlonsoNeural"
   ]
 }

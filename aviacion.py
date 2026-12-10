@@ -43,11 +43,12 @@ def guardar_estado(e):
 
 
 def turno():
-    """'manana' para la ejecución de las 03:00, 'tarde' para la de las 15:00."""
+    """'manana' (vídeo de las 03:00), 'tarde' (carrusel de las 15:00) o 'noche' (vídeo de las 20:00)."""
     forzado = os.environ.get("TURNO", "").strip()
-    if forzado in ("manana", "tarde"):
+    if forzado in ("manana", "tarde", "noche"):
         return forzado
-    return "manana" if dt.datetime.utcnow().hour < 9 else "tarde"
+    h = dt.datetime.utcnow().hour
+    return "manana" if h < 9 else ("tarde" if h < 16 else "noche")
 
 
 # ---------------------------------------------------------------- Wikipedia
@@ -142,6 +143,8 @@ def categoria_por_rendimiento(estado, por_defecto):
     total = sum(w.values())
     probs = {c: max(w[c] / total, 0.08) for c in cats}
     rnd = random.Random(f"{dt.date.today()}-{turno()}")
+    if rnd.random() < 0.65:  # casi siempre se respeta el calendario, para que haya variedad de temas
+        return por_defecto
     eleccion = rnd.choices(cats, weights=[probs[c] for c in cats])[0]
     log("Categoría elegida por rendimiento:", eleccion, {c: round(p, 2) for c, p in probs.items()})
     return eleccion
@@ -243,7 +246,7 @@ def elegir(estado, formato="video"):
             if t["id"] == pend["id"]:
                 return pend["categoria"], t, pend["parte"], _partes_de_antiguo(pend["categoria"], t)  # termina la serie ya empezada
     dia = CFG["calendario_aviacion"][dt.date.today().weekday()]
-    categoria = dia[turno()] if isinstance(dia, dict) else dia
+    categoria = (dia.get(turno()) or dia.get("manana")) if isinstance(dia, dict) else dia
     categoria = categoria_por_rendimiento(estado, categoria)
     if categoria not in TEMAS:
         categoria = "accidente"
@@ -343,12 +346,18 @@ fácil (p. ej. cómo un Chinook vuela con dos rotores que giran en sentidos opue
 con datos de las fuentes y tomas espectaculares. Aeronave: "caza" para cazas, "heli_tandem" para el Chinook,
 "heli_militar" para helicópteros militares y "c130" para aviones de transporte. Usa "rayos_x" para enseñar
 la pieza clave (rotores, motor, alas) y "heli_rotor" o "ala_flujo" para explicar cómo vuela. Sin política.""",
+    "empresas": """ESTILO EMPRESAS DE AVIACIÓN: la historia de una compañía (fabricante, aerolínea o de motores)
+contada como una historia con giros: cómo empezó, la decisión arriesgada que la cambió todo, su avión o
+helicóptero más famoso y un dato sorprendente de las fuentes. Tono neutral: ni publicidad ni críticas, sin
+opinar si es buena o mala, sin cotizaciones ni cifras de bolsa. La primera escena muestra su aeronave más
+famosa (p. ej. b747 o b737 para Boeing, a380 o a320 para Airbus, b737 para Ryanair, heli_medio para Airbus
+Helicopters) en una toma espectacular; usa "pista", "despegue", "vuelo" y "cenital" con escenario "ciudad".""",
     "supervivencia": "ESTILO SUPERVIVENCIA: historia real con tensión y final de esperanza, centrada en lo que hicieron bien las personas.",
 }
 
 
 def cuando_siguiente():
-    return "hoy a las 15:00" if turno() == "manana" else "mañana a primera hora"
+    return {"manana": "hoy a las 15:00", "tarde": "esta noche"}.get(turno(), "mañana a primera hora")
 
 
 def escribir_guion(categoria, tema, parte, total, texto, urls, comentarios=None):
@@ -782,7 +791,7 @@ def preparar_tareas(g, semilla_base):
     aer = g.get("aeronave") or {"modelo": "a320"}
     for i, e in enumerate(g["escenas"]):
         mp3 = S / f"v{i:02}.mp3"
-        e["_palabras"] = bot.voz_palabras(e["narracion"], mp3)
+        e["_palabras"] = bot.voz_palabras(e["narracion"], mp3, (g.get("_plantilla") or {}).get("voz"))
         d = bot.duracion(mp3)
         e["_frames"] = int(math.ceil((d + 0.45) * FPS))
     esc = g["escenas"]
@@ -843,8 +852,9 @@ def montar_3d(g, dir_frames):
     largo, corto = S / "video.mp4", S / "corto.mp4"
     import random
     estilo = random.choice(list(montaje3d.ESTILOS_COLOR))
-    log("Estilo de color del vídeo:", estilo)
-    montaje3d.montar(lista("v"), "v", dir_frames, corto, CFG, S / "tmp_montaje", FPS, estilo=estilo)
+    pl = g.get("_plantilla")
+    log("Plantilla del vídeo:", (pl or {}).get("nombre", "estilo " + estilo))
+    montaje3d.montar(lista("v"), "v", dir_frames, corto, CFG, S / "tmp_montaje", FPS, estilo=estilo, plantilla=pl)
     shutil.copy(corto, largo)  # el mismo vídeo para YouTube e Instagram
     montaje3d.miniatura(corto, g.get("titulo_youtube", ""), S / "miniatura.png", CFG["colores"]["acento"])
     capitulos, t = [], 0.0
@@ -1007,6 +1017,24 @@ def video_especial():
     return None
 
 
+VOCES = ["es-MX-JorgeNeural", "es-ES-AlvaroNeural", "es-US-AlonsoNeural"]
+
+
+def elegir_plantilla(estado):
+    """Cada vídeo con un aspecto distinto: subtítulos, marco, tarjetas, color, sonido y voz.
+    Nunca repite la plantilla ni la voz del vídeo anterior."""
+    import random
+    import montaje3d
+    previa = estado.get("ultima_plantilla") or {}
+    nombres = [n for n in montaje3d.PLANTILLAS if n != previa.get("nombre")]
+    nombre = random.choice(nombres)
+    voces = [v for v in (CFG.get("voces") or VOCES) if v != previa.get("voz")] or VOCES
+    pl = dict(montaje3d.PLANTILLAS[nombre], nombre=nombre, voz=random.choice(voces))
+    estado["ultima_plantilla"] = {"nombre": nombre, "voz": pl["voz"]}
+    log(f"Plantilla del vídeo: {nombre} · voz {pl['voz']}")
+    return pl
+
+
 def fase_guion():
     """Elige tema, escribe y verifica el guion, genera las voces y la lista de tomas 3D."""
     estado = leer_estado()
@@ -1091,6 +1119,7 @@ def fase_guion():
     bot.SALIDA.mkdir(exist_ok=True)
     (bot.SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=2), encoding="utf-8")
     g["_categoria"] = categoria
+    g["_plantilla"] = elegir_plantilla(estado)
     preparar_tareas(g, abs(hash(tema["id"])) + parte * 1000)
     plan = {"g": g, "categoria": categoria, "tema": tema, "parte": parte, "total": total, "urls": urls, "estado": estado}
     (bot.SALIDA / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")

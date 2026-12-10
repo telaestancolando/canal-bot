@@ -494,12 +494,12 @@ def pulir_voz(destino):
         os.replace(tmp, destino)
 
 
-def voz_palabras(texto, destino):
+def voz_palabras(texto, destino, voz=None):
     """Genera la voz y devuelve cada palabra con su momento exacto [(palabra, inicio, fin)].
     Las palabras se toman del texto original (con su puntuación) para los subtítulos."""
-    v = CFG["voz_a"]
     pal = None
     for intento in range(3):
+        v = voz if (voz and intento < 2) else CFG["voz_a"]  # si la voz elegida falla, la de siempre
         try:
             pal = asyncio.run(_tts_palabras(texto, v, destino))
             break

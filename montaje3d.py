@@ -60,7 +60,7 @@ def capa_vineta(W, H, fuerza=0.35):
     return Image.fromarray(arr, "RGBA")
 
 
-def tarjeta(W, H, etiqueta, titulo, acento, numero=None):
+def tarjeta(W, H, etiqueta, titulo, acento, numero=None, oscura=False):
     """Tarjeta crema con etiqueta pequeña y título grande (estilo 'ALA / 02 · Sustentación')."""
     v = H > W
     s = W / (1080 if v else 1920)
@@ -80,11 +80,13 @@ def tarjeta(W, H, etiqueta, titulo, acento, numero=None):
     ImageDraw.Draw(sh).rounded_rectangle([6, 8, w + 6, h + 8], radius=int(8 * s), fill=(0, 0, 0, 90))
     im = Image.alpha_composite(im, sh.filter(ImageFilter.GaussianBlur(5)))
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle([0, 0, w, h], radius=int(8 * s), fill=hexrgb("#F3EFE4"))
+    d.rounded_rectangle([0, 0, w, h], radius=int(8 * s), fill=hexrgb("#10151E", 225) if oscura else hexrgb("#F3EFE4"))
+    if oscura:
+        d.rectangle([0, 0, int(6 * s), h], fill=hexrgb(acento))
     if etiqueta:
         d.rectangle([int(20 * s), int(20 * s), int(32 * s), int(24 * s)], fill=hexrgb(acento))
-        d.text((int(40 * s), int(13 * s)), etiqueta.upper(), font=f_e, fill=hexrgb("#2A2A2A"))
-    d.text((int(20 * s), int(36 * s)), texto, font=f_t, fill=hexrgb("#111418"))
+        d.text((int(40 * s), int(13 * s)), etiqueta.upper(), font=f_e, fill=hexrgb("#AEB6C2") if oscura else hexrgb("#2A2A2A"))
+    d.text((int(20 * s), int(36 * s)), texto, font=f_t, fill=(255, 255, 255, 255) if oscura else hexrgb("#111418"))
     return im
 
 
@@ -224,6 +226,133 @@ def dibujar_gancho(lienzo, texto, t, acento):
     lienzo.alpha_composite(caja)
 
 
+def dibujar_sub_palabra(lienzo, grupo, t, acento):
+    """Subtítulo de una sola palabra, enorme y centrado (estilo 'palabra a palabra')."""
+    W, H = lienzo.size
+    s = W / (1080 if H > W else 1920)
+    actual = None
+    for w in grupo:
+        if w[1] - 0.03 <= t:
+            actual = w
+    if actual is None:
+        return
+    txt = actual[0].upper()
+    f = fuente("Black", 96 * s)
+    d = ImageDraw.Draw(lienzo)
+    while d.textlength(txt, font=f) > W * 0.86 and f.size > 30:
+        f = fuente("Black", f.size * 0.9)
+    k = ease((t - actual[1]) / 0.08) if t >= actual[1] else 0
+    y = H * 0.64 - 10 * s * (1 - k)
+    col = hexrgb(acento) if re.search(r"\d", txt) or len(txt) >= 8 else (255, 255, 255, 255)
+    d.text((W / 2, y), txt, font=f, fill=col, anchor="ms", stroke_width=max(3, int(7 * s)), stroke_fill=(0, 0, 0, 255))
+
+
+def dibujar_sub_caja(lienzo, grupo, t, acento):
+    """Subtítulo en caja blanca con letra negra; la palabra que suena, en el color de acento."""
+    W, H = lienzo.size
+    s = W / (1080 if H > W else 1920)
+    f = fuente("Black", 46 * s)
+    d = ImageDraw.Draw(lienzo)
+    esp = d.textlength(" ", font=f)
+    anchos = [d.textlength(w[0], font=f) for w in grupo]
+    total = sum(anchos) + esp * (len(grupo) - 1)
+    if total > W * 0.84:
+        f = fuente("Black", f.size * W * 0.84 / total)
+        esp = d.textlength(" ", font=f)
+        anchos = [d.textlength(w[0], font=f) for w in grupo]
+        total = sum(anchos) + esp * (len(grupo) - 1)
+    x = (W - total) / 2
+    y = H * 0.70
+    pad = 18 * s
+    d.rounded_rectangle([x - pad, y - f.size - pad * 0.6, x + total + pad, y + pad * 0.9], radius=int(10 * s),
+                        fill=(255, 255, 255, 240))
+    for (w, t0, t1), aw in zip(grupo, anchos):
+        col = hexrgb(acento) if t0 <= t < t1 + 0.05 else (17, 20, 24, 255)
+        d.text((x, y), w, font=f, fill=col, anchor="ls")
+        x += aw + esp
+
+
+def capa_hud(W, H, acento):
+    """Marco tipo HUD de cabina: esquinas, horizonte y cintas laterales (la parte fija)."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    s = W / (1080 if H > W else 1920)
+    c = (120, 255, 170, 150)
+    g = max(2, int(3 * s))
+    m, L = int(40 * s), int(70 * s)
+    for (x, y, dx, dy) in ((m, m + int(200 * s), 1, 1), (W - m, m + int(200 * s), -1, 1),
+                           (m, H - m - int(120 * s), 1, -1), (W - m, H - m - int(120 * s), -1, -1)):
+        d.line([(x, y), (x + dx * L, y)], fill=c, width=g)
+        d.line([(x, y), (x, y + dy * L)], fill=c, width=g)
+    cy = H * 0.47
+    d.line([(W * 0.40, cy), (W * 0.47, cy)], fill=c, width=g)
+    d.line([(W * 0.53, cy), (W * 0.60, cy)], fill=c, width=g)
+    d.ellipse([W / 2 - 6 * s, cy - 6 * s, W / 2 + 6 * s, cy + 6 * s], outline=c, width=g)
+    f = fuente("Bold", 18 * s)
+    d.text((m + 6 * s, H * 0.36), "SPD", font=f, fill=c)
+    d.text((W - m - 6 * s, H * 0.36), "ALT", font=f, fill=c, anchor="ra")
+    return im
+
+
+def cinta_hud(W, H, t, lado, velocidad):
+    """Cinta de números que se desplaza (velocidad o altitud) dibujada en cada fotograma."""
+    s = W / (1080 if H > W else 1920)
+    im = Image.new("RGBA", (int(110 * s), int(H * 0.22)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = (120, 255, 170, 170)
+    f = fuente("Bold", 17 * s)
+    paso = 34 * s
+    base = (t * velocidad) % paso
+    for k in range(-1, int(im.height / paso) + 2):
+        y = k * paso + base
+        d.line([(0 if lado == "i" else im.width - 18 * s, y), (18 * s if lado == "i" else im.width, y)], fill=c, width=2)
+        if k % 2 == 0:
+            n = int((t * velocidad / paso) - k) * 10 + 2000
+            d.text((24 * s if lado == "i" else im.width - 24 * s, y), str(abs(n)), font=f, fill=c,
+                   anchor="lm" if lado == "i" else "rm")
+    return im
+
+
+def capa_cine(W, H):
+    """Bandas negras arriba y abajo, como en una película."""
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    b = int(H * 0.085)
+    d.rectangle([0, 0, W, b], fill=(0, 0, 0, 255))
+    d.rectangle([0, H - b, W, H], fill=(0, 0, 0, 255))
+    return im
+
+
+def capas_grano(W, H, n=6):
+    """Grano de película (pocas capas que se repiten)."""
+    rng = np.random.default_rng(3)
+    capas = []
+    for _ in range(n):
+        ruido = rng.integers(0, 255, (H // 2, W // 2), dtype=np.uint8)
+        arr = np.zeros((H // 2, W // 2, 4), np.uint8)
+        arr[..., :3] = ruido[..., None]
+        arr[..., 3] = 22
+        capas.append(Image.fromarray(arr, "RGBA").resize((W, H), Image.NEAREST))
+    return capas
+
+
+# Plantillas: cada vídeo sale con una combinación distinta de subtítulos, marco, tarjeta, color y sonido
+PLANTILLAS = {
+    "clasico":    {"subs": "karaoke", "capa": "ninguna", "tarjeta": "crema",  "color": "neutro",     "musica": "rumor"},
+    "cabina_hud": {"subs": "palabra", "capa": "hud",     "tarjeta": "oscura", "color": "frio",       "musica": "pulso"},
+    "pelicula":   {"subs": "caja",    "capa": "cine",    "tarjeta": "oscura", "color": "calido",     "musica": "viento"},
+    "archivo":    {"subs": "karaoke", "capa": "grano",   "tarjeta": "crema",  "color": "documental", "musica": "rumor"},
+    "noche":      {"subs": "palabra", "capa": "cine",    "tarjeta": "oscura", "color": "nocturno",   "musica": "pulso"},
+    "radar":      {"subs": "caja",    "capa": "hud",     "tarjeta": "crema",  "color": "neutro",     "musica": "viento"},
+}
+
+MUSICAS = {
+    "rumor": "anoisesrc=color=brown:amplitude=0.7:r=44100,lowpass=f=300,highpass=f=40,volume=0.15",
+    "pulso": "sine=frequency=55:sample_rate=44100,tremolo=f=1.7:d=0.85,volume=0.22",
+    "viento": "anoisesrc=color=pink:amplitude=0.5:r=44100,bandpass=f=500:width_type=o:w=2,tremolo=f=0.2:d=0.7,volume=0.10",
+}
+
+
 # ---------------------------------------------------------------- montaje
 
 def unir_segmentos(dir_frames, tarea_id, destino):
@@ -242,14 +371,14 @@ def unir_segmentos(dir_frames, tarea_id, destino):
 
 ESTILOS_COLOR = {
     "neutro": "",
-    "frio": "colorbalance=bs=0.06:ms=0.03,eq=contrast=1.06:saturation=0.92",
-    "calido": "colorbalance=rs=0.05:ms=0.02:bs=-0.04,eq=contrast=1.05:saturation=1.05",
+    "frio": "colorbalance=bs=0.06:bm=0.03,eq=contrast=1.06:saturation=0.92",
+    "calido": "colorbalance=rs=0.05:rm=0.02:bs=-0.04,eq=contrast=1.05:saturation=1.05",
     "documental": "eq=contrast=1.12:saturation=0.8:brightness=-0.02",
     "nocturno": "eq=contrast=1.08:brightness=-0.03,colorbalance=bs=0.08",
 }
 
 
-def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None, estilo="neutro"):
+def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None, estilo="neutro", plantilla=None):
     """escenas: lista de dicts con tarea_id, frames, audio, palabras [(w,t0,t1)], tarjeta,
     etiquetas, tormenta, puntos, comparacion, cierre. Devuelve la ruta del mp4."""
     tmp = Path(tmp); tmp.mkdir(parents=True, exist_ok=True)
@@ -257,8 +386,16 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
         W, H = (1920, 1080) if orient == "h" else (1080, 1920)
     acento = cfg["colores"]["acento"]
     s = W / (1080 if H > W else 1920)
+    pl = dict(PLANTILLAS["clasico"], **(plantilla or {}))
+    if plantilla:
+        estilo = pl.get("color", estilo)
     marca = capa_marca(W, H, cfg["canal"], acento)
     vineta = capa_vineta(W, H)
+    hud = capa_hud(W, H, acento) if pl["capa"] == "hud" else None
+    cine = capa_cine(W, H) if pl["capa"] == "cine" else None
+    grano = capas_grano(W, H) if pl["capa"] == "grano" else None
+    oscura = pl["tarjeta"] == "oscura"
+    dibujar_sub = {"palabra": dibujar_sub_palabra, "caja": dibujar_sub_caja}.get(pl["subs"], dibujar_karaoke)
     lluvia = None
     video_mudo = tmp / f"mudo_{orient}.mp4"
     enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -272,6 +409,10 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
         anclas = unir_segmentos(dir_frames, e["tarea_id"], base)
         nf = e["frames"]
         filtro = f"scale={W}:{H}:flags=lanczos" + ("," + ESTILOS_COLOR[estilo] if ESTILOS_COLOR.get(estilo) else "")
+        prueba = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(base), "-vf", filtro, "-frames:v", "1",
+                                 "-f", "null", "-"], capture_output=True)
+        if prueba.returncode != 0:  # si el filtro de color falla, sin color: nunca un vídeo en negro
+            filtro = f"scale={W}:{H}:flags=lanczos"
         dec = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-i", str(base), "-vf",
                                 filtro, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                                stdout=subprocess.PIPE)
@@ -280,7 +421,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
         animar_tj = clave_tj != tarjeta_prev and bool(tj.get("titulo"))
         tarjeta_prev = clave_tj
         m = re.match(r"^\s*([\d.,]+)(.*)$", tj.get("titulo", "") or "")
-        img_tj = tarjeta(W, H, tj.get("etiqueta", ""), tj["titulo"], acento) if tj.get("titulo") else None
+        img_tj = tarjeta(W, H, tj.get("etiqueta", ""), tj["titulo"], acento, oscura=oscura) if tj.get("titulo") else None
         grupos = grupos_palabras(e.get("palabras") or [])
         etiq = [(x, etiqueta_png(x["texto"], s)) for x in (e.get("etiquetas") or []) if x.get("texto")]
         puntos = [(f"p{k}", etiqueta_png(p.get("nombre", ""), s, "#E8772E", "#FFFFFF"))
@@ -305,6 +446,16 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
             if lluvia and e.get("tormenta"):
                 fr.alpha_composite(lluvia[f % len(lluvia)])
             fr.alpha_composite(vineta)
+            if grano:
+                fr.alpha_composite(grano[f % len(grano)])
+            if hud is not None:
+                fr.alpha_composite(hud)
+                ci_ = cinta_hud(W, H, t + i * 3, "i", 60)
+                fr.alpha_composite(ci_, (int(60 * s), int(H * 0.38)))
+                cd_ = cinta_hud(W, H, t + i * 3, "d", 25)
+                fr.alpha_composite(cd_, (W - cd_.width - int(60 * s), int(H * 0.38)))
+            if cine is not None:
+                fr.alpha_composite(cine)
             fr.alpha_composite(marca)
             # etiquetas sobre piezas
             a = anclas.get(f + 1, {})
@@ -344,7 +495,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
                         dec_n = len(m.group(1).split(",")[1]) if "," in m.group(1) else 0
                         cur = val * ease(t / 1.0)
                         txt = (f"{cur:,.{dec_n}f}").replace(",", "X").replace(".", ",").replace("X", ".") + m.group(2)
-                        img = tarjeta(W, H, tj.get("etiqueta", ""), tj["titulo"], acento, numero=txt)
+                        img = tarjeta(W, H, tj.get("etiqueta", ""), tj["titulo"], acento, numero=txt, oscura=oscura)
                     except ValueError:
                         img = img_tj
                 else:
@@ -366,7 +517,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
                 continue
             for g in grupos:
                 if g[0][1] - 0.05 <= t < (g[-1][2] + 0.25):
-                    dibujar_karaoke(fr, g, t, acento)
+                    dibujar_sub(fr, g, t, acento)
                     break
             enc.stdin.write(fr.convert("RGB").tobytes())
         dec.stdout.close(); dec.wait()
@@ -379,7 +530,7 @@ def montar(escenas, orient, dir_frames, salida, cfg, tmp, fps=24, W=None, H=None
     filtros.append("".join(f"[a{i}]" for i in range(len(escenas))) + f"concat=n={len(escenas)}:v=0:a=1[voz]")
     # fondo: rumor grave de cabina muy bajito, para que el vídeo no suene "vacío"
     total = sum(e["frames"] for e in escenas) / fps
-    filtros.append(f"anoisesrc=color=brown:amplitude=0.7:r=44100,lowpass=f=300,highpass=f=40,volume=0.15,"
+    filtros.append(f"{MUSICAS.get(pl['musica'], MUSICAS['rumor'])},"
                    f"atrim=0:{total:.3f},afade=t=in:d=1,afade=t=out:st={max(total - 1.5, 0):.3f}:d=1.5[ruido]")
     filtros.append("[voz][ruido]amix=inputs=2:duration=first:normalize=0[aout]")
     audio = tmp / f"audio_{orient}.m4a"
