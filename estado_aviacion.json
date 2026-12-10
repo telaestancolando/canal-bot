@@ -24,7 +24,8 @@
     "747",
     "mito-modo-avion",
     "mito-piloto-automatico",
-    "737max"
+    "737max",
+    "avianca52"
   ],
   "pendiente": null,
   "publicados": [
@@ -60,7 +61,7 @@
       "categoria": "supervivencia",
       "tema": "andes571",
       "fecha": "2026-11-19T14:53:23.301715",
-      "score": 9
+      "score": 10
     },
     {
       "id": "18136503403747245",
@@ -123,21 +124,21 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 893
+      "score": 913
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 163
+      "score": 164
     },
     {
       "id": "18164614423553343",
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T02:53:41.124369",
-      "score": 78
+      "score": 79
     },
     {
       "id": "18419059027086561",
@@ -151,35 +152,35 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 131
+      "score": 132
     },
     {
       "id": "18131001826666821",
       "categoria": "especial",
       "tema": "especial-reto-10k",
       "fecha": "2026-11-27T02:38:42.136258",
-      "score": 30
+      "score": 31
     },
     {
       "id": "18652399018061039",
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-27T15:00:00.876027",
-      "score": 69
+      "score": 70
     },
     {
       "id": "18434388484145832",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 110
+      "score": 113
     },
     {
       "id": "18081006464488161",
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-29T03:01:52.699497",
-      "score": 49
+      "score": 50
     },
     {
       "id": "18006476400040045",
@@ -242,7 +243,7 @@
       "categoria": "aerodinamica",
       "tema": "perdida-1",
       "fecha": "2026-12-04T03:45:37.083502",
-      "score": 29
+      "score": 30
     },
     {
       "id": "18111286805290186",
@@ -263,66 +264,73 @@
       "categoria": "carrusel_mitos",
       "tema": "mito-piloto-automatico",
       "fecha": "2026-12-06T14:07:29.348415",
-      "score": 1
+      "score": 2
     },
     {
       "id": "18136605604752483",
       "categoria": "accidente",
       "tema": "737max",
-      "fecha": "2026-12-08T02:47:03.513339"
+      "fecha": "2026-12-08T02:47:03.513339",
+      "score": 22
+    },
+    {
+      "id": "18125196274746018",
+      "categoria": "accidente",
+      "tema": "avianca52",
+      "fecha": "2026-12-10T03:28:23.961655"
     }
   ],
   "comentarios_vistos": [
-    "17e6b1ccf0ba2c9f",
-    "bf0037103ccd8df5",
-    "5af230cdc693014c",
-    "a5f4343e7ed24c00",
-    "56b504f7f4711ea9",
+    "8328a82808a3aeb5",
+    "8ddbbbb9471b7087",
+    "03a4962e299e4d40",
     "fcdd3f05d1f3a5da",
-    "13ec118a93dffa6e",
-    "44e046a9d2a7a2fd",
+    "3e6fb1f39e809ddc",
+    "56b504f7f4711ea9",
+    "630ffc9336f37ebe",
+    "3b2a09d4358fd879",
     "a8aff36d3ee54c17",
-    "f476923a8d5b4fd1",
-    "4f1350ec8c1f8e1c",
     "e6905cfcac2e5743",
+    "4690afab9c45594b",
+    "17e6b1ccf0ba2c9f",
+    "44e046a9d2a7a2fd",
+    "36cc5fc192476cd5",
+    "52be819cd5f2a17e",
+    "78f56e73583fe1f5",
+    "5af230cdc693014c",
+    "364b34f88894aae4",
+    "47ce762061a71897",
+    "75e4558d4070def4",
+    "ac2dff25c7c10252",
+    "bf0037103ccd8df5",
+    "7363c13ba3cca19d",
+    "f49f8c1b1c5a6f15",
+    "c0d23289c6227fa9",
+    "be21680d1a8e6280",
+    "f476923a8d5b4fd1",
+    "17056e12685ac505",
+    "f34dee1aed236715",
+    "66b77d8e28df98b5",
+    "88d302aaeab974d2",
+    "19f999ce47a90564",
+    "d6eee6697e20e5db",
+    "86291cee628f7cf6",
     "175d7087527b704e",
     "2cb198adbec71af5",
-    "4690afab9c45594b",
-    "3f98b31508ab3afd",
-    "17056e12685ac505",
-    "549cc7e7e72f0e33",
-    "78f56e73583fe1f5",
-    "75e4558d4070def4",
-    "bdc3c0c47a34e8a1",
-    "47c15223f6dbb04a",
-    "c0d23289c6227fa9",
     "37f308026a02c364",
-    "47ce762061a71897",
-    "03a4962e299e4d40",
-    "aec76d9e53f71648",
-    "379d65d230630b5f",
-    "364b34f88894aae4",
-    "19f999ce47a90564",
-    "156647e4370c205f",
-    "39f8bd25e60e00aa",
-    "66b77d8e28df98b5",
-    "8ddbbbb9471b7087",
-    "be21680d1a8e6280",
-    "36cc5fc192476cd5",
-    "630ffc9336f37ebe",
-    "ac2dff25c7c10252",
-    "dfc286f52beea247",
-    "52be819cd5f2a17e",
-    "88d302aaeab974d2",
+    "4f1350ec8c1f8e1c",
     "58ecd7c5428c07ac",
-    "f49f8c1b1c5a6f15",
-    "7363c13ba3cca19d",
-    "3e6fb1f39e809ddc",
-    "8328a82808a3aeb5",
-    "86291cee628f7cf6",
-    "d6eee6697e20e5db",
-    "f34dee1aed236715",
-    "3b2a09d4358fd879"
+    "3f98b31508ab3afd",
+    "bdc3c0c47a34e8a1",
+    "379d65d230630b5f",
+    "39f8bd25e60e00aa",
+    "13ec118a93dffa6e",
+    "aec76d9e53f71648",
+    "dfc286f52beea247",
+    "549cc7e7e72f0e33",
+    "156647e4370c205f",
+    "47c15223f6dbb04a",
+    "a5f4343e7ed24c00"
   ],
   "pedidos": {},
   "peticiones_libres": [
