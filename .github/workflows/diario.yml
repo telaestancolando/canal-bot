@@ -2,9 +2,10 @@ name: Video diario
 
 on:
   schedule:
-    # Hora UTC. Empieza ~1 h antes de las 03:00 y 15:00 de España para que dé tiempo al render 3D
+    # Hora UTC. Empieza ~1 h antes de las 03:00, 15:00 y 20:00 de España para que dé tiempo al render 3D
     - cron: "7 1 * * *"
     - cron: "7 13 * * *"
+    - cron: "7 18 * * *"
   workflow_dispatch:
     inputs:
       prueba:
@@ -14,7 +15,7 @@ on:
       turno:
         description: "Turno (vacio = segun la hora)"
         type: choice
-        options: ["", "manana", "tarde"]
+        options: ["", "manana", "tarde", "noche"]
         default: ""
 
 permissions:
