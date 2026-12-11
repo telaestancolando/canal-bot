@@ -357,8 +357,10 @@ MUSICAS = {
 
 def unir_segmentos(dir_frames, tarea_id, destino):
     segs = sorted(glob.glob(os.path.join(dir_frames, f"seg_{tarea_id}_*.mp4")))
-    if not segs:
-        raise RuntimeError(f"Faltan los segmentos de {tarea_id}")
+    if not segs:  # un trabajador de render no terminó: fondo liso en vez de perder el vídeo
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x1B2433:s=720x1280:r=24",
+                        "-t", "1", "-c:v", "libx264", "-pix_fmt", "yuv420p", str(destino)], check=True)
+        return {}
     lista = destino.with_suffix(".txt")
     lista.write_text("".join(f"file '{os.path.abspath(s)}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),

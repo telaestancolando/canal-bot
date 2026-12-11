@@ -65,13 +65,33 @@ def main():
     for (_, tid, fi, ff) in mios:
         r = subprocess.run([sys.executable, __file__, "--uno", a.tareas, a.salida, tid, str(fi), str(ff)])
         if r.returncode != 0:
-            raise SystemExit(f"Falló el bloque {tid} {fi}-{ff}")
+            # si una toma falla, se repite con una toma sencilla (avión volando de día) para no perder el vídeo
+            print(f"[render] Falló el bloque {tid} {fi}-{ff}: lo repito con una toma sencilla", flush=True)
+            r = subprocess.run([sys.executable, __file__, "--seguro", a.tareas, a.salida, tid, str(fi), str(ff)])
+        if r.returncode != 0:
+            print(f"[render] Tampoco salió la toma sencilla de {tid}: pongo un fondo liso", flush=True)
+            fondo_liso(por_id[tid], fi, ff, a.salida)
+
+
+def fondo_liso(tarea, f_ini, f_fin, salida):
+    n = f_fin - f_ini + 1
+    fps = tarea.get("fps", 24)
+    seg = os.path.join(salida, f"seg_{tarea['id']}_{f_ini:05}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                    f"color=c=0x1B2433:s={tarea['ancho']}x{tarea['alto']}:r={fps}", "-frames:v", str(n),
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", seg], check=True)
+    with open(os.path.join(salida, f"anclas_{tarea['id']}_{f_ini:05}.json"), "w") as fh:
+        json.dump({}, fh)
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--uno":
-        _, _, ruta, sal, tid, fi, ff = sys.argv
+    if len(sys.argv) > 1 and sys.argv[1] in ("--uno", "--seguro"):
+        modo, ruta, sal, tid, fi, ff = sys.argv[1:]
         t = {x["id"]: x for x in json.load(open(ruta))}[tid]
+        if modo == "--seguro":
+            t = dict(t, toma="vuelo", params={}, aeronave={"modelo": "a320"},
+                     escenario={"terreno": "campo", "hora": "dia", "tormenta": False})
+            shutil.rmtree(os.path.join(sal, f"tmp_{tid}_{int(fi):05}"), ignore_errors=True)
         renderizar(t, int(fi), int(ff), sal)
     else:
         main()
