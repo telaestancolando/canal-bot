@@ -62,7 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         worker: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
@@ -89,7 +89,8 @@ jobs:
 
   # 3) Montaje (subtítulos, tarjetas, audio) y publicación
   publicar:
-    needs: render
+    needs: [guion, render]
+    if: ${{ !cancelled() && needs.guion.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
