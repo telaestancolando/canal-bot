@@ -27,7 +27,8 @@
     "737max",
     "avianca52",
     "aeroperu603",
-    "united232"
+    "united232",
+    "f35-ef-1"
   ],
   "pendiente": null,
   "publicados": [
@@ -126,7 +127,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 954
+      "score": 956
     },
     {
       "id": "18111275380958470",
@@ -245,7 +246,7 @@
       "categoria": "aerodinamica",
       "tema": "perdida-1",
       "fecha": "2026-12-04T03:45:37.083502",
-      "score": 30
+      "score": 31
     },
     {
       "id": "18111286805290186",
@@ -279,7 +280,8 @@
       "id": "18125196274746018",
       "categoria": "accidente",
       "tema": "avianca52",
-      "fecha": "2026-12-10T03:28:23.961655"
+      "fecha": "2026-12-10T03:28:23.961655",
+      "score": 7
     },
     {
       "id": "17920077009559942",
@@ -292,62 +294,73 @@
       "categoria": "carrusel_accidente",
       "tema": "united232",
       "fecha": "2026-12-11T14:59:53.147282"
+    },
+    {
+      "id": "17981058807152136",
+      "categoria": "legendarios",
+      "tema": "f35-ef-1",
+      "fecha": "2026-12-11T19:41:41.767583"
     }
   ],
   "comentarios_vistos": [
-    "8328a82808a3aeb5",
-    "8ddbbbb9471b7087",
-    "03a4962e299e4d40",
-    "fcdd3f05d1f3a5da",
+    "39a9b976986bf5a7",
     "3e6fb1f39e809ddc",
-    "56b504f7f4711ea9",
-    "630ffc9336f37ebe",
     "3b2a09d4358fd879",
-    "a8aff36d3ee54c17",
-    "e6905cfcac2e5743",
-    "4690afab9c45594b",
-    "17e6b1ccf0ba2c9f",
-    "44e046a9d2a7a2fd",
     "36cc5fc192476cd5",
-    "52be819cd5f2a17e",
-    "78f56e73583fe1f5",
-    "5af230cdc693014c",
-    "364b34f88894aae4",
-    "47ce762061a71897",
-    "75e4558d4070def4",
-    "ac2dff25c7c10252",
-    "bf0037103ccd8df5",
-    "7363c13ba3cca19d",
+    "fcdd3f05d1f3a5da",
+    "17e6b1ccf0ba2c9f",
+    "58ecd7c5428c07ac",
+    "19f999ce47a90564",
+    "4f1350ec8c1f8e1c",
+    "f34dee1aed236715",
     "f49f8c1b1c5a6f15",
+    "3f98b31508ab3afd",
+    "a5f4343e7ed24c00",
+    "aec76d9e53f71648",
+    "156647e4370c205f",
+    "75e4558d4070def4",
+    "56b504f7f4711ea9",
+    "78f56e73583fe1f5",
     "c0d23289c6227fa9",
-    "be21680d1a8e6280",
+    "37f308026a02c364",
+    "175d7087527b704e",
+    "630ffc9336f37ebe",
+    "4690afab9c45594b",
+    "86291cee628f7cf6",
+    "ac2dff25c7c10252",
+    "39f8bd25e60e00aa",
+    "7363c13ba3cca19d",
+    "379d65d230630b5f",
+    "549cc7e7e72f0e33",
+    "8ddbbbb9471b7087",
+    "2cb198adbec71af5",
+    "52be819cd5f2a17e",
+    "47ce762061a71897",
+    "5af230cdc693014c",
     "f476923a8d5b4fd1",
     "17056e12685ac505",
-    "f34dee1aed236715",
+    "dfc286f52beea247",
+    "364b34f88894aae4",
+    "03a4962e299e4d40",
+    "13ec118a93dffa6e",
+    "a8aff36d3ee54c17",
+    "bf0037103ccd8df5",
     "66b77d8e28df98b5",
     "88d302aaeab974d2",
-    "19f999ce47a90564",
-    "d6eee6697e20e5db",
-    "86291cee628f7cf6",
-    "175d7087527b704e",
-    "2cb198adbec71af5",
-    "37f308026a02c364",
-    "4f1350ec8c1f8e1c",
-    "58ecd7c5428c07ac",
-    "3f98b31508ab3afd",
-    "bdc3c0c47a34e8a1",
-    "379d65d230630b5f",
-    "39f8bd25e60e00aa",
-    "13ec118a93dffa6e",
-    "aec76d9e53f71648",
-    "dfc286f52beea247",
-    "549cc7e7e72f0e33",
-    "156647e4370c205f",
+    "8328a82808a3aeb5",
+    "44e046a9d2a7a2fd",
     "47c15223f6dbb04a",
-    "a5f4343e7ed24c00"
+    "bdc3c0c47a34e8a1",
+    "d6eee6697e20e5db",
+    "be21680d1a8e6280",
+    "e6905cfcac2e5743"
   ],
   "pedidos": {},
   "peticiones_libres": [
     "En ese vuelo falleció el hijo del famoso publicista argentino Gabriel Dreyfus."
-  ]
+  ],
+  "ultima_plantilla": {
+    "nombre": "archivo",
+    "voz": "es-US-AlonsoNeural"
+  }
 }
