@@ -26,7 +26,8 @@
     "mito-piloto-automatico",
     "737max",
     "avianca52",
-    "aeroperu603"
+    "aeroperu603",
+    "united232"
   ],
   "pendiente": null,
   "publicados": [
@@ -125,7 +126,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 953
+      "score": 954
     },
     {
       "id": "18111275380958470",
@@ -146,14 +147,14 @@
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T15:11:33.092496",
-      "score": 69
+      "score": 70
     },
     {
       "id": "18656631658011065",
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 135
+      "score": 136
     },
     {
       "id": "18131001826666821",
@@ -174,7 +175,7 @@
       "categoria": "accidente",
       "tema": "lamia2933",
       "fecha": "2026-11-28T02:57:52.293514",
-      "score": 114
+      "score": 115
     },
     {
       "id": "18081006464488161",
@@ -285,6 +286,12 @@
       "categoria": "carrusel_accidente",
       "tema": "aeroperu603",
       "fecha": "2026-12-11T13:25:48.278990"
+    },
+    {
+      "id": "18423204358082091",
+      "categoria": "carrusel_accidente",
+      "tema": "united232",
+      "fecha": "2026-12-11T14:59:53.147282"
     }
   ],
   "comentarios_vistos": [
