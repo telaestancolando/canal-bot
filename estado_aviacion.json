@@ -29,7 +29,8 @@
     "aeroperu603",
     "united232",
     "f35-ef-1",
-    "concorde4590"
+    "concorde4590",
+    "f35-ef-2"
   ],
   "pendiente": null,
   "publicados": [
@@ -114,7 +115,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 144
+      "score": 146
     },
     {
       "id": "17908251930353884",
@@ -128,14 +129,14 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 963
+      "score": 968
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 167
+      "score": 168
     },
     {
       "id": "18164614423553343",
@@ -307,6 +308,12 @@
       "categoria": "accidente",
       "tema": "concorde4590",
       "fecha": "2026-12-12T03:19:36.264160"
+    },
+    {
+      "id": "17917832973479648",
+      "categoria": "carrusel_legendarios",
+      "tema": "f35-ef-2",
+      "fecha": "2026-12-12T14:31:20.254624"
     }
   ],
   "comentarios_vistos": [
