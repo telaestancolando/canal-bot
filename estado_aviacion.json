@@ -31,7 +31,8 @@
     "f35-ef-1",
     "concorde4590",
     "f35-ef-2",
-    "american191"
+    "american191",
+    "perdida-2"
   ],
   "pendiente": null,
   "publicados": [
@@ -116,7 +117,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 146
+      "score": 147
     },
     {
       "id": "17908251930353884",
@@ -130,7 +131,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 971
+      "score": 984
     },
     {
       "id": "18111275380958470",
@@ -151,7 +152,7 @@
       "categoria": "accidente",
       "tema": "cubana972",
       "fecha": "2026-11-26T15:11:33.092496",
-      "score": 70
+      "score": 71
     },
     {
       "id": "18656631658011065",
@@ -221,7 +222,7 @@
       "categoria": "accidente",
       "tema": "uberlingen",
       "fecha": "2026-12-02T03:51:33.663413",
-      "score": 32
+      "score": 33
     },
     {
       "id": "17969476178983449",
@@ -290,19 +291,22 @@
       "id": "17920077009559942",
       "categoria": "carrusel_accidente",
       "tema": "aeroperu603",
-      "fecha": "2026-12-11T13:25:48.278990"
+      "fecha": "2026-12-11T13:25:48.278990",
+      "score": 2
     },
     {
       "id": "18423204358082091",
       "categoria": "carrusel_accidente",
       "tema": "united232",
-      "fecha": "2026-12-11T14:59:53.147282"
+      "fecha": "2026-12-11T14:59:53.147282",
+      "score": 2
     },
     {
       "id": "17981058807152136",
       "categoria": "legendarios",
       "tema": "f35-ef-1",
-      "fecha": "2026-12-11T19:41:41.767583"
+      "fecha": "2026-12-11T19:41:41.767583",
+      "score": 47
     },
     {
       "id": "18113322902630719",
@@ -321,6 +325,12 @@
       "categoria": "accidente",
       "tema": "american191",
       "fecha": "2026-12-12T19:39:39.769812"
+    },
+    {
+      "id": "18119814779184336",
+      "categoria": "carrusel_aerodinamica",
+      "tema": "perdida-2",
+      "fecha": "2026-12-13T14:31:30.924550"
     }
   ],
   "comentarios_vistos": [
