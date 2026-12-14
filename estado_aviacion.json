@@ -34,7 +34,8 @@
     "american191",
     "perdida-2",
     "emp-boeing",
-    "turkish981"
+    "turkish981",
+    "mito-turbulencias"
   ],
   "pendiente": null,
   "publicados": [
@@ -133,14 +134,14 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 987
+      "score": 991
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 168
+      "score": 169
     },
     {
       "id": "18164614423553343",
@@ -328,7 +329,8 @@
       "id": "18104464322663813",
       "categoria": "accidente",
       "tema": "american191",
-      "fecha": "2026-12-12T19:39:39.769812"
+      "fecha": "2026-12-12T19:39:39.769812",
+      "score": 32
     },
     {
       "id": "18119814779184336",
@@ -347,6 +349,12 @@
       "categoria": "accidente",
       "tema": "turkish981",
       "fecha": "2026-12-14T03:16:41.201881"
+    },
+    {
+      "id": "18127667017938169",
+      "categoria": "carrusel_mitos",
+      "tema": "mito-turbulencias",
+      "fecha": "2026-12-14T15:15:22.648627"
     }
   ],
   "comentarios_vistos": [
