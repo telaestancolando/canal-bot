@@ -36,7 +36,8 @@
     "emp-boeing",
     "turkish981",
     "mito-turbulencias",
-    "mandos-1"
+    "mandos-1",
+    "harrier"
   ],
   "pendiente": null,
   "publicados": [
@@ -163,7 +164,7 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 136
+      "score": 137
     },
     {
       "id": "18131001826666821",
@@ -344,13 +345,15 @@
       "id": "18122473105806916",
       "categoria": "empresas",
       "tema": "emp-boeing",
-      "fecha": "2026-12-13T19:29:10.184659"
+      "fecha": "2026-12-13T19:29:10.184659",
+      "score": 18
     },
     {
       "id": "17922647991468743",
       "categoria": "accidente",
       "tema": "turkish981",
-      "fecha": "2026-12-14T03:16:41.201881"
+      "fecha": "2026-12-14T03:16:41.201881",
+      "score": 16
     },
     {
       "id": "18127667017938169",
@@ -363,68 +366,74 @@
       "categoria": "aerodinamica",
       "tema": "mandos-1",
       "fecha": "2026-12-15T03:03:08.346797"
+    },
+    {
+      "id": "18088456343709967",
+      "categoria": "legendarios",
+      "tema": "harrier",
+      "fecha": "2026-12-15T19:41:45.998005"
     }
   ],
   "comentarios_vistos": [
-    "3e6fb1f39e809ddc",
-    "549cc7e7e72f0e33",
-    "156647e4370c205f",
+    "44e046a9d2a7a2fd",
+    "88d302aaeab974d2",
+    "5af230cdc693014c",
     "13ec118a93dffa6e",
-    "3b2a09d4358fd879",
-    "4f1350ec8c1f8e1c",
-    "bdc3c0c47a34e8a1",
-    "47ce762061a71897",
-    "52be819cd5f2a17e",
-    "39f8bd25e60e00aa",
-    "2cb198adbec71af5",
-    "17e6b1ccf0ba2c9f",
-    "a8aff36d3ee54c17",
-    "75e4558d4070def4",
+    "be21680d1a8e6280",
+    "630ffc9336f37ebe",
     "a5f4343e7ed24c00",
-    "58ecd7c5428c07ac",
-    "d6eee6697e20e5db",
-    "f476923a8d5b4fd1",
+    "17056e12685ac505",
+    "175d7087527b704e",
     "f34dee1aed236715",
     "86291cee628f7cf6",
-    "e6905cfcac2e5743",
-    "379d65d230630b5f",
-    "78f56e73583fe1f5",
-    "5af230cdc693014c",
-    "f49f8c1b1c5a6f15",
-    "39a9b976986bf5a7",
-    "47c15223f6dbb04a",
-    "37f308026a02c364",
-    "ac2dff25c7c10252",
-    "36cc5fc192476cd5",
-    "19f999ce47a90564",
-    "8328a82808a3aeb5",
+    "4f1350ec8c1f8e1c",
     "03a4962e299e4d40",
+    "364b34f88894aae4",
+    "37f308026a02c364",
+    "3b2a09d4358fd879",
+    "47ce762061a71897",
+    "47c15223f6dbb04a",
+    "156647e4370c205f",
+    "3f98b31508ab3afd",
+    "39f8bd25e60e00aa",
+    "58ecd7c5428c07ac",
+    "17e6b1ccf0ba2c9f",
+    "39a9b976986bf5a7",
+    "2cb198adbec71af5",
+    "549cc7e7e72f0e33",
+    "8328a82808a3aeb5",
+    "217e6012f7272cb5",
+    "66b77d8e28df98b5",
     "bf0037103ccd8df5",
     "fcdd3f05d1f3a5da",
-    "66b77d8e28df98b5",
+    "75e4558d4070def4",
+    "f49f8c1b1c5a6f15",
     "aec76d9e53f71648",
-    "364b34f88894aae4",
-    "be21680d1a8e6280",
-    "88d302aaeab974d2",
-    "44e046a9d2a7a2fd",
-    "dfc286f52beea247",
-    "c0d23289c6227fa9",
-    "3f98b31508ab3afd",
     "56b504f7f4711ea9",
+    "bdc3c0c47a34e8a1",
+    "c0d23289c6227fa9",
     "4690afab9c45594b",
+    "ac2dff25c7c10252",
     "8ddbbbb9471b7087",
-    "17056e12685ac505",
-    "217e6012f7272cb5",
+    "19f999ce47a90564",
+    "e6905cfcac2e5743",
+    "52be819cd5f2a17e",
+    "78f56e73583fe1f5",
+    "f476923a8d5b4fd1",
+    "dfc286f52beea247",
+    "379d65d230630b5f",
+    "36cc5fc192476cd5",
     "7363c13ba3cca19d",
-    "630ffc9336f37ebe",
-    "175d7087527b704e"
+    "3e6fb1f39e809ddc",
+    "d6eee6697e20e5db",
+    "a8aff36d3ee54c17"
   ],
   "pedidos": {},
   "peticiones_libres": [
     "En ese vuelo falleció el hijo del famoso publicista argentino Gabriel Dreyfus."
   ],
   "ultima_plantilla": {
-    "nombre": "radar",
-    "voz": "es-MX-JorgeNeural"
+    "nombre": "clasico",
+    "voz": "es-ES-AlvaroNeural"
   }
 }
