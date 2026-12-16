@@ -38,7 +38,8 @@
     "mito-turbulencias",
     "mandos-1",
     "harrier",
-    "osprey"
+    "osprey",
+    "barajas1983"
   ],
   "pendiente": null,
   "publicados": [
@@ -123,7 +124,7 @@
       "categoria": "supervivencia",
       "tema": "ba9",
       "fecha": "2026-11-23T15:07:05.468910",
-      "score": 147
+      "score": 146
     },
     {
       "id": "17908251930353884",
@@ -137,14 +138,14 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 1000
+      "score": 1002
     },
     {
       "id": "18111275380958470",
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T15:22:26.371070",
-      "score": 170
+      "score": 171
     },
     {
       "id": "18164614423553343",
@@ -360,7 +361,8 @@
       "id": "18127667017938169",
       "categoria": "carrusel_mitos",
       "tema": "mito-turbulencias",
-      "fecha": "2026-12-14T15:15:22.648627"
+      "fecha": "2026-12-14T15:15:22.648627",
+      "score": 2
     },
     {
       "id": "17922443784521219",
@@ -379,6 +381,12 @@
       "categoria": "legendarios",
       "tema": "osprey",
       "fecha": "2026-12-16T02:19:45.356302"
+    },
+    {
+      "id": "18157587865530611",
+      "categoria": "carrusel_accidente",
+      "tema": "barajas1983",
+      "fecha": "2026-12-16T14:12:50.076236"
     }
   ],
   "comentarios_vistos": [
