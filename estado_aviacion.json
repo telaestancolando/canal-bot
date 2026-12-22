@@ -52,7 +52,8 @@
     "emp-iberia",
     "concorde",
     "chinook",
-    "apache"
+    "apache",
+    "efectosuelo-1"
   ],
   "pendiente": null,
   "publicados": [
@@ -151,7 +152,7 @@
       "categoria": "accidente",
       "tema": "af447",
       "fecha": "2026-11-25T03:04:25.311547",
-      "score": 1012
+      "score": 1019
     },
     {
       "id": "18111275380958470",
@@ -179,7 +180,7 @@
       "categoria": "accidente",
       "tema": "spanair-5022",
       "fecha": "2026-11-26T23:28:22.560587",
-      "score": 137
+      "score": 138
     },
     {
       "id": "18131001826666821",
@@ -389,7 +390,7 @@
       "categoria": "legendarios",
       "tema": "harrier",
       "fecha": "2026-12-15T19:41:45.998005",
-      "score": 59
+      "score": 60
     },
     {
       "id": "18104348156392157",
@@ -410,7 +411,7 @@
       "categoria": "empresas",
       "tema": "emp-airbus",
       "fecha": "2026-12-16T19:06:19.309255",
-      "score": 55
+      "score": 56
     },
     {
       "id": "18479244016141721",
@@ -465,19 +466,22 @@
       "id": "18044038634899641",
       "categoria": "empresas",
       "tema": "emp-ryanair",
-      "fecha": "2026-12-19T17:55:31.527342"
+      "fecha": "2026-12-19T17:55:31.527342",
+      "score": 21
     },
     {
       "id": "17894276307622225",
       "categoria": "empresas",
       "tema": "emp-iberia",
-      "fecha": "2026-12-19T21:32:48.177600"
+      "fecha": "2026-12-19T21:32:48.177600",
+      "score": 33
     },
     {
       "id": "17922124116493535",
       "categoria": "general",
       "tema": "concorde",
-      "fecha": "2026-12-20T06:27:21.862654"
+      "fecha": "2026-12-20T06:27:21.862654",
+      "score": 19
     },
     {
       "id": "18219392326362645",
@@ -490,72 +494,78 @@
       "categoria": "legendarios",
       "tema": "apache",
       "fecha": "2026-12-20T21:50:46.618883"
+    },
+    {
+      "id": "18157714912557921",
+      "categoria": "aerodinamica",
+      "tema": "efectosuelo-1",
+      "fecha": "2026-12-22T00:43:36.149477"
     }
   ],
   "comentarios_vistos": [
-    "f476923a8d5b4fd1",
-    "78f56e73583fe1f5",
-    "f34dee1aed236715",
-    "549cc7e7e72f0e33",
-    "23ae6e43d211b4d0",
-    "379d65d230630b5f",
-    "217e6012f7272cb5",
-    "7363c13ba3cca19d",
+    "2cb198adbec71af5",
     "630ffc9336f37ebe",
-    "be21680d1a8e6280",
     "f49f8c1b1c5a6f15",
+    "58ecd7c5428c07ac",
+    "4f1350ec8c1f8e1c",
+    "59e65b40a6b90cf9",
+    "44e046a9d2a7a2fd",
+    "a5f4343e7ed24c00",
+    "2cbef33aa56c8a24",
+    "f476923a8d5b4fd1",
+    "88d302aaeab974d2",
+    "ac2dff25c7c10252",
+    "19f999ce47a90564",
+    "47ce762061a71897",
+    "aec76d9e53f71648",
+    "d6eee6697e20e5db",
+    "549cc7e7e72f0e33",
     "156647e4370c205f",
+    "fcdd3f05d1f3a5da",
+    "39f8bd25e60e00aa",
+    "bf0037103ccd8df5",
+    "39a9b976986bf5a7",
+    "dfc286f52beea247",
+    "e6905cfcac2e5743",
+    "17056e12685ac505",
+    "8328a82808a3aeb5",
+    "4690afab9c45594b",
+    "379d65d230630b5f",
+    "86291cee628f7cf6",
+    "3e6fb1f39e809ddc",
+    "36cc5fc192476cd5",
+    "3b2a09d4358fd879",
+    "13ec118a93dffa6e",
+    "78f56e73583fe1f5",
     "ec018ed7fffc6064",
     "03a4962e299e4d40",
     "47c15223f6dbb04a",
-    "8328a82808a3aeb5",
     "175d7087527b704e",
-    "13ec118a93dffa6e",
     "56b504f7f4711ea9",
-    "ac2dff25c7c10252",
-    "2cbef33aa56c8a24",
-    "5af230cdc693014c",
-    "dfc286f52beea247",
-    "e6905cfcac2e5743",
-    "a8aff36d3ee54c17",
-    "47ce762061a71897",
-    "bf0037103ccd8df5",
-    "39a9b976986bf5a7",
-    "37f308026a02c364",
-    "17056e12685ac505",
+    "be21680d1a8e6280",
+    "bdc3c0c47a34e8a1",
+    "217e6012f7272cb5",
+    "23ae6e43d211b4d0",
+    "17e6b1ccf0ba2c9f",
     "364b34f88894aae4",
     "66b77d8e28df98b5",
-    "17e6b1ccf0ba2c9f",
-    "fcdd3f05d1f3a5da",
-    "3f98b31508ab3afd",
-    "88d302aaeab974d2",
-    "aec76d9e53f71648",
-    "86291cee628f7cf6",
-    "52be819cd5f2a17e",
-    "4690afab9c45594b",
-    "58ecd7c5428c07ac",
-    "2cb198adbec71af5",
-    "3e6fb1f39e809ddc",
-    "19f999ce47a90564",
-    "8ddbbbb9471b7087",
     "75e4558d4070def4",
-    "36cc5fc192476cd5",
-    "39f8bd25e60e00aa",
-    "bdc3c0c47a34e8a1",
-    "4f1350ec8c1f8e1c",
-    "59e65b40a6b90cf9",
-    "a5f4343e7ed24c00",
-    "3b2a09d4358fd879",
-    "44e046a9d2a7a2fd",
+    "37f308026a02c364",
+    "5af230cdc693014c",
     "c0d23289c6227fa9",
-    "d6eee6697e20e5db"
+    "f34dee1aed236715",
+    "52be819cd5f2a17e",
+    "3f98b31508ab3afd",
+    "8ddbbbb9471b7087",
+    "7363c13ba3cca19d",
+    "a8aff36d3ee54c17"
   ],
   "pedidos": {},
   "peticiones_libres": [
     "En ese vuelo falleció el hijo del famoso publicista argentino Gabriel Dreyfus."
   ],
   "ultima_plantilla": {
-    "nombre": "cabina_hud",
-    "voz": "es-MX-JorgeNeural"
+    "nombre": "pelicula",
+    "voz": "es-US-AlonsoNeural"
   }
 }
