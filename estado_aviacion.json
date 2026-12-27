@@ -68,7 +68,8 @@
     "mito-agua",
     "emp-southwest",
     "emp-emirates",
-    "autopiloto"
+    "autopiloto",
+    "kal007"
   ],
   "pendiente": null,
   "publicados": [
@@ -426,7 +427,7 @@
       "categoria": "empresas",
       "tema": "emp-airbus",
       "fecha": "2026-12-16T19:06:19.309255",
-      "score": 56
+      "score": 57
     },
     {
       "id": "18479244016141721",
@@ -461,7 +462,7 @@
       "categoria": "aerodinamica",
       "tema": "flaps-rotorcola-1",
       "fecha": "2026-12-18T18:19:31.698858",
-      "score": 43
+      "score": 44
     },
     {
       "id": "18114679739249790",
@@ -496,7 +497,7 @@
       "categoria": "general",
       "tema": "concorde",
       "fecha": "2026-12-20T06:27:21.862654",
-      "score": 19
+      "score": 20
     },
     {
       "id": "18219392326362645",
@@ -573,26 +574,28 @@
       "categoria": "mitos",
       "tema": "mito-inodoro",
       "fecha": "2026-12-24T22:58:28.073663",
-      "score": 17
+      "score": 18
     },
     {
       "id": "18104375150396162",
       "categoria": "empresas",
       "tema": "emp-embraer",
       "fecha": "2026-12-25T08:01:27.320592",
-      "score": 24
+      "score": 27
     },
     {
       "id": "17971833149983348",
       "categoria": "general",
       "tema": "cajanegra",
-      "fecha": "2026-12-25T19:40:59.458830"
+      "fecha": "2026-12-25T19:40:59.458830",
+      "score": 48
     },
     {
       "id": "18204792004342932",
       "categoria": "general",
       "tema": "crucero",
-      "fecha": "2026-12-25T23:10:56.692067"
+      "fecha": "2026-12-25T23:10:56.692067",
+      "score": 32
     },
     {
       "id": "18118970059870453",
@@ -617,77 +620,83 @@
       "categoria": "general",
       "tema": "autopiloto",
       "fecha": "2026-12-27T07:24:28.234108"
+    },
+    {
+      "id": "17989060722138201",
+      "categoria": "accidente",
+      "tema": "kal007",
+      "fecha": "2026-12-27T18:54:00.963869"
     }
   ],
   "comentarios_vistos": [
+    "47c15223f6dbb04a",
     "e6905cfcac2e5743",
-    "47ce762061a71897",
-    "37f308026a02c364",
+    "ac2dff25c7c10252",
     "17e6b1ccf0ba2c9f",
-    "19f999ce47a90564",
-    "86291cee628f7cf6",
-    "be21680d1a8e6280",
-    "bf0037103ccd8df5",
-    "4f1350ec8c1f8e1c",
-    "f3e122a2822a9a5d",
-    "36cc5fc192476cd5",
-    "23ae6e43d211b4d0",
-    "dfc286f52beea247",
     "f60cc57c12d4ca46",
-    "03a4962e299e4d40",
+    "5af230cdc693014c",
     "630ffc9336f37ebe",
-    "75e4558d4070def4",
-    "66b77d8e28df98b5",
+    "39a9b976986bf5a7",
+    "8328a82808a3aeb5",
+    "59e65b40a6b90cf9",
+    "dfc286f52beea247",
+    "b96be18a61c9b97c",
+    "2cbef33aa56c8a24",
+    "47ce762061a71897",
+    "19f999ce47a90564",
+    "3f98b31508ab3afd",
+    "17056e12685ac505",
+    "fcdd3f05d1f3a5da",
+    "56b504f7f4711ea9",
+    "156647e4370c205f",
+    "379d65d230630b5f",
+    "2cb198adbec71af5",
+    "13ec118a93dffa6e",
+    "88d302aaeab974d2",
+    "f3e122a2822a9a5d",
+    "37f308026a02c364",
+    "78f56e73583fe1f5",
     "52be819cd5f2a17e",
     "8ddbbbb9471b7087",
-    "13ec118a93dffa6e",
-    "f476923a8d5b4fd1",
     "364b34f88894aae4",
-    "a8aff36d3ee54c17",
-    "44e046a9d2a7a2fd",
-    "78f56e73583fe1f5",
-    "f49f8c1b1c5a6f15",
-    "175d7087527b704e",
-    "8328a82808a3aeb5",
-    "2cbef33aa56c8a24",
     "dcca1c73cf05e474",
-    "ac2dff25c7c10252",
-    "39a9b976986bf5a7",
-    "5af230cdc693014c",
-    "3b2a09d4358fd879",
-    "156647e4370c205f",
-    "ec018ed7fffc6064",
-    "58ecd7c5428c07ac",
+    "175d7087527b704e",
     "d6eee6697e20e5db",
-    "549cc7e7e72f0e33",
-    "b96be18a61c9b97c",
-    "59e65b40a6b90cf9",
-    "3e6fb1f39e809ddc",
-    "56b504f7f4711ea9",
-    "4690afab9c45594b",
-    "3f98b31508ab3afd",
-    "379d65d230630b5f",
-    "88d302aaeab974d2",
-    "3d67af24468aabbf",
-    "17056e12685ac505",
-    "2cb198adbec71af5",
-    "217e6012f7272cb5",
-    "47c15223f6dbb04a",
-    "bdc3c0c47a34e8a1",
-    "aec76d9e53f71648",
-    "39f8bd25e60e00aa",
-    "f34dee1aed236715",
     "c0d23289c6227fa9",
+    "3d67af24468aabbf",
+    "ec018ed7fffc6064",
+    "4f1350ec8c1f8e1c",
+    "03a4962e299e4d40",
+    "be21680d1a8e6280",
+    "58ecd7c5428c07ac",
+    "549cc7e7e72f0e33",
+    "f34dee1aed236715",
+    "23ae6e43d211b4d0",
+    "7363c13ba3cca19d",
+    "86291cee628f7cf6",
+    "44e046a9d2a7a2fd",
+    "75e4558d4070def4",
+    "36cc5fc192476cd5",
+    "3b2a09d4358fd879",
+    "39f8bd25e60e00aa",
+    "bf0037103ccd8df5",
+    "66b77d8e28df98b5",
+    "4690afab9c45594b",
     "a5f4343e7ed24c00",
-    "fcdd3f05d1f3a5da",
-    "7363c13ba3cca19d"
+    "aec76d9e53f71648",
+    "f476923a8d5b4fd1",
+    "217e6012f7272cb5",
+    "3e6fb1f39e809ddc",
+    "f49f8c1b1c5a6f15",
+    "a8aff36d3ee54c17",
+    "bdc3c0c47a34e8a1"
   ],
   "pedidos": {},
   "peticiones_libres": [
     "En ese vuelo falleció el hijo del famoso publicista argentino Gabriel Dreyfus."
   ],
   "ultima_plantilla": {
-    "nombre": "clasico",
-    "voz": "es-ES-AlvaroNeural"
+    "nombre": "pelicula",
+    "voz": "es-US-AlonsoNeural"
   }
 }
