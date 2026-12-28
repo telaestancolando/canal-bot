@@ -11,7 +11,7 @@ on:
       prueba:
         description: "Modo prueba (genera el video pero no publica)"
         type: boolean
-        default: true
+        default: false
       turno:
         description: "Turno (vacio = segun la hora)"
         type: choice
@@ -42,7 +42,32 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           pip install -r requirements.txt
+          pip install "edge-tts>=7.2.3,<8"
           mkdir -p assets && mv Inter-*.otf tierra.jpg assets/ 2>/dev/null || true
+      - name: Dirección y locución
+        shell: python
+        run: |
+          from pathlib import Path
+          def edit(name,changes):
+              path=Path(name)
+              data=path.read_text(encoding="utf-8")
+              for old,new in changes:
+                  if old not in data:
+                      raise RuntimeError(f"Versión incompatible de {name}: falta {old[:64]}")
+                  data=data.replace(old,new,1)
+              compile(data,name,"exec")
+              path.write_text(data,encoding="utf-8")
+
+          for nombre in ("bot.py","serie.json","temas.json","config.json","m3d_tomas.py"):
+              if not Path(nombre).is_file(): raise FileNotFoundError(nombre)
+          Path("locucion_canal.py").write_text('\nimport asyncio, os, subprocess, tempfile, html\nfrom pathlib import Path\n\nasync def sintetizar(texto,voz,destino,ritmo):\n    import edge_tts\n    cliente=edge_tts.Communicate(texto,voz,rate=ritmo,boundary="WordBoundary")\n    marcas=[]\n    with open(destino,"wb") as audio:\n        async for bloque in cliente.stream():\n            if bloque["type"]=="audio":\n                audio.write(bloque["data"])\n            elif bloque["type"]=="WordBoundary":\n                inicio=bloque["offset"]/1e7\n                fin=inicio+bloque["duration"]/1e7\n                marcas.append((html.unescape(bloque["text"]),inicio,fin))\n    if not marcas or not Path(destino).stat().st_size:\n        raise ValueError("Locución o tiempos vacíos")\n    return marcas\n\ndef narrar(texto,mp3,voz,original):\n    voz=voz or "es-ES-AlvaroNeural"\n    ritmo="-5%" if "?" in texto or "…" in texto else "-2%"\n    with tempfile.TemporaryDirectory(dir=Path(mp3).parent) as tmp:\n        bruto=Path(tmp)/"original.mp3"\n        final=Path(tmp)/"voz.mp3"\n        try:\n            marcas=asyncio.run(asyncio.wait_for(sintetizar(texto,voz,bruto,ritmo),timeout=45))\n        except Exception as exc:\n            print("Se usa el narrador original:",type(exc).__name__,flush=True)\n            marcas=original(texto,bruto,voz)\n        try:\n            subprocess.run(["ffmpeg","-nostdin","-loglevel","error","-y","-i",str(bruto),\n                "-af","highpass=f=70,equalizer=f=260:t=q:w=1:g=-1.2,equalizer=f=3100:t=q:w=1:g=1.3,acompressor=threshold=0.125:ratio=2:attack=15:release=150:makeup=1.4,loudnorm=I=-17:TP=-2:LRA=8",\n                "-ar","44100","-b:a","160k",str(final)],check=True,timeout=40)\n            os.replace(final,mp3)\n        except (OSError,subprocess.SubprocessError):\n            os.replace(bruto,mp3)\n        return marcas\n',encoding="utf-8")
+          edit("aviacion.py",[
+              ("import bot\n","import bot\nfrom locucion_canal import narrar\n"),
+              ('bot.voz_palabras(e["narracion"], mp3, (g.get("_plantilla") or {}).get("voz"))',
+               'narrar(e["narracion"], mp3, (g.get("_plantilla") or {}).get("voz"), bot.voz_palabras)'),
+              ("return bot.gemini(p)", "return bot.gemini(p + "+repr('\nDirección documental. Prioriza estas indicaciones sobre las sugerencias estéticas previas.\nAbre con un hecho concreto y verificable que plantee una incógnita. Resuélvela dentro del vídeo.\nUsa frases que se puedan decir de una respiración. Escribe para el oído, pronuncia siglas y números\nsin cambiar su significado. Evita superlativos, frases de tráiler y preguntas de relleno.\nUsa solo tomas y parámetros admitidos. Muestra primero la aeronave correcta, después el detalle\nque explica la decisión y al final su consecuencia. Mantén luz, librea, geografía y meteorología\ncoherentes. No inventes fuego, fallos, diálogos ni alarmas. No presentes hipótesis como hechos.\nEn la serie, identifica al narrador como ficticio al principio y en la descripción. No lo atribuyas\na una persona real. Resuelve una cuestión por episodio y conserva el enlace al siguiente capítulo.\nNo prometas que los comentarios cambiarán hechos históricos. Respeta el esquema JSON indicado.')+")"),
+              ('(d + 0.45) * FPS','(d + (0.32 if e["narracion"].rstrip().endswith(("?", "…")) else 0.19)) * FPS')
+          ])
       - name: Escribir el guion
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -79,6 +104,47 @@ jobs:
         with:
           name: plan
           path: salida/
+      - name: Calidad de imagen
+        shell: python
+        run: |
+          from pathlib import Path
+          def edit(name,changes):
+              path=Path(name)
+              data=path.read_text(encoding="utf-8")
+              for old,new in changes:
+                  if old not in data:
+                      raise RuntimeError(f"Versión incompatible de {name}: falta {old[:64]}")
+                  data=data.replace(old,new,1)
+              compile(data,name,"exec")
+              path.write_text(data,encoding="utf-8")
+
+          mejora="""    sc = bpy.context.scene
+              if "--seguro" not in sys.argv and tarea.get("toma") not in ("globo","rayos_x","ala_flujo"):
+                  # Mantener encuadre, trayectoria y coordenadas de las etiquetas.
+                  sc.render.image_settings.quality = 97
+                  if sc.render.engine == "CYCLES":
+                      c = sc.cycles
+                      c.samples = max(6, c.samples)
+                      c.use_adaptive_sampling = True
+                      c.use_denoising = True
+                      c.adaptive_threshold = 0.065
+                  if sc.view_settings.view_transform == "Standard":
+                      try:
+                          sc.view_settings.view_transform = "AgX"
+                          sc.view_settings.look = "AgX - Medium High Contrast"
+                      except (TypeError, ValueError):
+                          sc.view_settings.view_transform = "Standard"
+          """
+          import re
+          fuente=Path("render3d.py").read_text()
+          cambio=re.search(r'(?ms)^            t = dict\(t,.*?(?=^            shutil\.rmtree)',fuente)
+          if not cambio: raise RuntimeError("Revisar el reintento de render3d.py")
+          edit("render3d.py",[
+              (cambio.group(), "            # Reintentar la toma original sin los ajustes de calidad\n"),
+              ("    sc = bpy.context.scene\n",mejora),
+              ('fondo_liso(por_id[tid], fi, ff, a.salida)', 'raise RuntimeError(f"Fallo de render en {tid}: {fi}-{ff}")'),
+              ('pongo un fondo liso','se cancela la publicación')
+          ])
       - name: Renderizar
         run: python render3d.py salida/tareas.json fotogramas --worker ${{ matrix.worker }} --total 16
       - uses: actions/upload-artifact@v4
@@ -90,7 +156,6 @@ jobs:
   # 3) Montaje (subtítulos, tarjetas, audio) y publicación
   publicar:
     needs: [guion, render]
-    if: ${{ !cancelled() && needs.guion.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -112,6 +177,27 @@ jobs:
           pattern: fotogramas-*
           path: fotogramas/
           merge-multiple: true
+      - name: Acabado documental
+        shell: python
+        run: |
+          from pathlib import Path
+          def edit(name,changes):
+              path=Path(name)
+              data=path.read_text(encoding="utf-8")
+              for old,new in changes:
+                  if old not in data:
+                      raise RuntimeError(f"Versión incompatible de {name}: falta {old[:64]}")
+                  data=data.replace(old,new,1)
+              compile(data,name,"exec")
+              path.write_text(data,encoding="utf-8")
+
+          edit("montaje3d.py",[
+              ('"19", "-pix_fmt"', '"17", "-pix_fmt"'),
+              ('eq=contrast=1.12:saturation=0.8:brightness=-0.02','eq=contrast=1.045:saturation=0.94:brightness=0.005'),
+              ('        prueba = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(base)',
+               '        filtro += ",unsharp=5:5:0.30:3:3:0,vignette=angle=PI/7"\n        prueba = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(base)'),
+              ('def grupos_palabras(palabras, max_car=24, max_pal=5):','def grupos_palabras(palabras, max_car=22, max_pal=4):')
+          ])
       - name: Montar y publicar
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -147,7 +233,8 @@ jobs:
         run: |
           git config user.name "canal-bot"
           git config user.email "canal-bot@users.noreply.github.com"
-          git add estado_aviacion.json || true
-          git commit -m "Estado actualizado" || true
-          git pull --rebase || true
-          git push || true
+          git add estado_aviacion.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Estado actualizado"
+          git pull --rebase --autostash
+          git push
