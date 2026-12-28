@@ -492,42 +492,42 @@
       "categoria": "empresas",
       "tema": "emp-iberia",
       "fecha": "2026-12-19T21:32:48.177600",
-      "score": 36
+      "score": 37
     },
     {
       "id": "17922124116493535",
       "categoria": "general",
       "tema": "concorde",
       "fecha": "2026-12-20T06:27:21.862654",
-      "score": 20
+      "score": 21
     },
     {
       "id": "18219392326362645",
       "categoria": "legendarios",
       "tema": "chinook",
       "fecha": "2026-12-20T18:20:19.934445",
-      "score": 44
+      "score": 45
     },
     {
       "id": "18093524738272457",
       "categoria": "legendarios",
       "tema": "apache",
       "fecha": "2026-12-20T21:50:46.618883",
-      "score": 45
+      "score": 46
     },
     {
       "id": "18157714912557921",
       "categoria": "aerodinamica",
       "tema": "efectosuelo-1",
       "fecha": "2026-12-22T00:43:36.149477",
-      "score": 23
+      "score": 24
     },
     {
       "id": "18119415770581881",
       "categoria": "accidente",
       "tema": "alaska261",
       "fecha": "2026-12-22T20:13:18.267753",
-      "score": 25
+      "score": 26
     },
     {
       "id": "18102922640396733",
@@ -541,21 +541,21 @@
       "categoria": "legendarios",
       "tema": "a10",
       "fecha": "2026-12-23T07:33:10.845272",
-      "score": 40
+      "score": 41
     },
     {
       "id": "18096635354215980",
       "categoria": "empresas",
       "tema": "emp-panam",
       "fecha": "2026-12-23T20:02:14.225215",
-      "score": 5
+      "score": 6
     },
     {
       "id": "18124583330092810",
       "categoria": "empresas",
       "tema": "emp-lockheed",
       "fecha": "2026-12-23T23:20:03.473735",
-      "score": 49
+      "score": 50
     },
     {
       "id": "18084667109395514",
@@ -590,7 +590,7 @@
       "categoria": "general",
       "tema": "cajanegra",
       "fecha": "2026-12-25T19:40:59.458830",
-      "score": 48
+      "score": 49
     },
     {
       "id": "18204792004342932",
@@ -604,7 +604,7 @@
       "categoria": "mitos",
       "tema": "mito-agua",
       "fecha": "2026-12-26T07:35:27.331031",
-      "score": 23
+      "score": 24
     },
     {
       "id": "18054367004827578",
@@ -617,13 +617,15 @@
       "id": "18149720098591412",
       "categoria": "empresas",
       "tema": "emp-emirates",
-      "fecha": "2026-12-26T22:09:28.489012"
+      "fecha": "2026-12-26T22:09:28.489012",
+      "score": 28
     },
     {
       "id": "18045384011889368",
       "categoria": "general",
       "tema": "autopiloto",
-      "fecha": "2026-12-27T07:24:28.234108"
+      "fecha": "2026-12-27T07:24:28.234108",
+      "score": 13
     },
     {
       "id": "17989060722138201",
@@ -642,70 +644,76 @@
       "categoria": "accidente",
       "tema": "kal902",
       "fecha": "2026-12-28T08:24:02.504843"
+    },
+    {
+      "id": "18127357733072431",
+      "categoria": "serie",
+      "tema": "rodeos77-cap01",
+      "fecha": "2026-12-28T23:51:58.327947"
     }
   ],
   "comentarios_vistos": [
-    "dfc286f52beea247",
-    "47ce762061a71897",
-    "2cb198adbec71af5",
-    "7363c13ba3cca19d",
-    "36cc5fc192476cd5",
-    "3f98b31508ab3afd",
     "17056e12685ac505",
-    "aec76d9e53f71648",
-    "44e046a9d2a7a2fd",
-    "c0d23289c6227fa9",
-    "ec018ed7fffc6064",
-    "dcca1c73cf05e474",
-    "86291cee628f7cf6",
-    "156647e4370c205f",
     "217e6012f7272cb5",
-    "39f8bd25e60e00aa",
-    "13ec118a93dffa6e",
-    "379d65d230630b5f",
-    "a8aff36d3ee54c17",
-    "b96be18a61c9b97c",
-    "52be819cd5f2a17e",
-    "19f999ce47a90564",
-    "8328a82808a3aeb5",
-    "f3e122a2822a9a5d",
-    "f49f8c1b1c5a6f15",
-    "39a9b976986bf5a7",
-    "f34dee1aed236715",
-    "47c15223f6dbb04a",
-    "2cbef33aa56c8a24",
-    "f476923a8d5b4fd1",
-    "88d302aaeab974d2",
-    "630ffc9336f37ebe",
-    "17e6b1ccf0ba2c9f",
+    "fcdd3f05d1f3a5da",
+    "364b34f88894aae4",
+    "36cc5fc192476cd5",
     "f60cc57c12d4ca46",
-    "58ecd7c5428c07ac",
-    "03a4962e299e4d40",
-    "23ae6e43d211b4d0",
-    "59e65b40a6b90cf9",
+    "3d67af24468aabbf",
+    "549cc7e7e72f0e33",
+    "f3e122a2822a9a5d",
+    "47ce762061a71897",
+    "2cbef33aa56c8a24",
+    "56b504f7f4711ea9",
+    "b96be18a61c9b97c",
+    "39a9b976986bf5a7",
     "3b2a09d4358fd879",
-    "bdc3c0c47a34e8a1",
-    "37f308026a02c364",
-    "75e4558d4070def4",
-    "be21680d1a8e6280",
-    "4690afab9c45594b",
     "ac2dff25c7c10252",
     "bf0037103ccd8df5",
-    "fcdd3f05d1f3a5da",
-    "4f1350ec8c1f8e1c",
-    "66b77d8e28df98b5",
-    "d6eee6697e20e5db",
-    "e6905cfcac2e5743",
-    "3e6fb1f39e809ddc",
-    "3d67af24468aabbf",
+    "156647e4370c205f",
+    "8328a82808a3aeb5",
     "8ddbbbb9471b7087",
-    "364b34f88894aae4",
-    "549cc7e7e72f0e33",
-    "a5f4343e7ed24c00",
+    "f476923a8d5b4fd1",
+    "03a4962e299e4d40",
+    "66b77d8e28df98b5",
+    "75e4558d4070def4",
+    "52be819cd5f2a17e",
+    "47c15223f6dbb04a",
     "5af230cdc693014c",
+    "3f98b31508ab3afd",
+    "58ecd7c5428c07ac",
+    "379d65d230630b5f",
+    "ec018ed7fffc6064",
+    "c0d23289c6227fa9",
+    "2cb198adbec71af5",
+    "d6eee6697e20e5db",
+    "f49f8c1b1c5a6f15",
+    "630ffc9336f37ebe",
+    "4f1350ec8c1f8e1c",
+    "7363c13ba3cca19d",
+    "dcca1c73cf05e474",
+    "dfc286f52beea247",
+    "3e6fb1f39e809ddc",
     "175d7087527b704e",
+    "aec76d9e53f71648",
+    "39f8bd25e60e00aa",
+    "4690afab9c45594b",
+    "f34dee1aed236715",
+    "13ec118a93dffa6e",
+    "be21680d1a8e6280",
+    "23ae6e43d211b4d0",
+    "59e65b40a6b90cf9",
+    "19f999ce47a90564",
+    "17e6b1ccf0ba2c9f",
+    "44e046a9d2a7a2fd",
+    "37f308026a02c364",
     "78f56e73583fe1f5",
-    "56b504f7f4711ea9"
+    "a5f4343e7ed24c00",
+    "86291cee628f7cf6",
+    "88d302aaeab974d2",
+    "e6905cfcac2e5743",
+    "a8aff36d3ee54c17",
+    "bdc3c0c47a34e8a1"
   ],
   "pedidos": {},
   "peticiones_libres": [
@@ -714,5 +722,10 @@
   "ultima_plantilla": {
     "nombre": "clasico",
     "voz": "es-US-AlonsoNeural"
+  },
+  "serie": {
+    "id": "rodeos77",
+    "capitulo": 2,
+    "ig_ultimo": "18127357733072431"
   }
 }
