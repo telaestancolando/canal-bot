@@ -15,6 +15,7 @@ Modo prueba: python aviacion.py --prueba
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 
@@ -26,6 +27,7 @@ import bot
 CFG = bot.CFG
 TEMAS = json.loads((bot.RAIZ / "temas.json").read_text(encoding="utf-8"))
 ESTADO = bot.RAIZ / "estado_aviacion.json"
+SERIE_RUTA = bot.RAIZ / "serie.json"
 PRUEBA = "--prueba" in sys.argv
 log = bot.log
 UA = {"User-Agent": "canal-bot/1.0 (divulgacion aviacion; contacto en GitHub)"}
@@ -352,6 +354,17 @@ helicóptero más famoso y un dato sorprendente de las fuentes. Tono neutral: ni
 opinar si es buena o mala, sin cotizaciones ni cifras de bolsa. La primera escena muestra su aeronave más
 famosa (p. ej. b747 o b737 para Boeing, a380 o a320 para Airbus, b737 para Ryanair, heli_medio para Airbus
 Helicopters) en una toma espectacular; usa "pista", "despegue", "vuelo" y "cenital" con escenario "ciudad".""",
+    "serie": """ESTILO SERIE POR CAPÍTULOS (EXCEPCIÓN a las normas de "vídeo completo" y "no anuncies otros vídeos"):
+el narrador es el protagonista ficticio y habla en PRIMERA PERSONA, en pasado, como quien lo vivió y lo investigó
+("aquella tarde me llamaron...", "cuando escuché la cinta..."). Todo lo que cuenta de los hechos (horas, frases de
+radio, cifras, decisiones) sale de las FUENTES; el personaje solo aporta la voz y lo que sentía o pensaba, nunca
+hechos nuevos ni personajes reales inventados. Nunca pongas palabras inventadas en boca de personas reales.
+Si el capítulo no es el 1, la primera frase resume en 10 palabras dónde lo dejamos. Cuenta SOLO lo de este
+capítulo, con detalle y emoción, y termina en suspense con la frase final indicada. Respeto total a las víctimas,
+sin detalles escabrosos. La primera escena muestra un avión (nunca el globo). Aeronave "b747"; usa los colores
+de la aerolínea de la que hable más el capítulo (KLM: azul claro y blanco; Pan Am: blanco con franja azul)
+y el texto KLM o PAN AM. Escenario: terreno "montana" o "campo"; la niebla y la tarde: hora "atardecer".
+El "gancho" empieza por "CAP. {n}:" y sigue con 4-7 palabras que enganchen.""",
     "supervivencia": "ESTILO SUPERVIVENCIA: historia real con tensión y final de esperanza, centrada en lo que hicieron bien las personas.",
 }
 
@@ -365,7 +378,15 @@ def escribir_guion(categoria, tema, parte, total, texto, urls, comentarios=None)
     global ESTRUCTURA_ELEGIDA
     ESTRUCTURA_ELEGIDA = random.choice(ESTRUCTURAS)
     log("Estructura del vídeo:", ESTRUCTURA_ELEGIDA[:70])
-    if total > 1:
+    if categoria == "serie":
+        cap = tema["capitulo"]
+        serie = (f"SERIE «{tema['serie']}», CAPÍTULO {parte} DE {total}: «{cap['titulo']}».\n"
+                 f"PROTAGONISTA Y NARRADOR: {tema['protagonista']}.\n"
+                 f"QUÉ CUENTA ESTE CAPÍTULO: {cap['resumen']}\n"
+                 f"ÚLTIMA FRASE DEL CAPÍTULO (gancho, dila tal cual o casi): \"{cap['final']}\"\n"
+                 + (f"Lo que se contó en el capítulo anterior: {tema['anterior']}\n" if tema.get("anterior") else ""))
+        titulo_parte = f" | Cap. {parte}/{total}"
+    elif total > 1:
         enfoque = tema.get("partes", [None, None])[parte - 1] if "partes" in tema else None
         if categoria == "accidente" and not enfoque:
             enfoque = ("PARTE 1: el contexto, el avión, la tripulación y el vuelo minuto a minuto hasta "
@@ -380,16 +401,20 @@ def escribir_guion(categoria, tema, parte, total, texto, urls, comentarios=None)
     else:
         serie, titulo_parte = "Vídeo único, completo.", ""
     publico = ""
-    if comentarios:
+    if comentarios and categoria == "serie":
+        publico = ("\nCOMENTARIOS DEL PÚBLICO EN EL CAPÍTULO ANTERIOR (anónimos): " + json.dumps(comentarios[:40], ensure_ascii=False) +
+                   "\nSi hay algo que mucha gente comenta o pregunta y tiene respuesta en las FUENTES, el narrador lo menciona en "
+                   "una frase natural al principio (\"muchos me preguntan...\" o \"muchos creen que...\"). Sin nombres de usuario.\n")
+    elif comentarios:
         publico = ("\nCOMENTARIOS DEL PÚBLICO EN LA PARTE 1 (anónimos): " + json.dumps(comentarios[:40], ensure_ascii=False) +
                    "\nEn la primera o segunda escena, menciona en una frase natural lo que más gente pensaba que había pasado "
-                   "(\"muchos en los comentarios pensabais que...\") y luego cuenta lo que dice la investigación. Sin nombres de usuario.\n")
+                   "(\"muchos en los comentarios creían que...\") y luego cuenta lo que dice la investigación. Sin nombres de usuario.\n")
     p = f"""Escribe el guion de un vídeo vertical CORTO, de 30 a 60 segundos (90-160 palabras de narración en total),
 para el canal
 de aviones y helicópteros "{CFG['canal']}". Tema: {tema['titulo']}{titulo_parte}. Categoría: {categoria}.
 {serie}
-{GUIA_CATEGORIA.get(categoria, '')}
-{ESTRUCTURA_ELEGIDA if categoria == 'accidente' and parte == 1 else ''}
+{GUIA_CATEGORIA.get(categoria, '').replace("{n}", str(parte))}
+{ESTRUCTURA_ELEGIDA if categoria == 'accidente' and parte == 1 and total == 1 else ''}
 {INTERACCION.get((categoria, parte if total > 1 else 0), '')}{publico}
 {NORMAS_AV.format(constantes=json.dumps(CFG['constantes']))}
 FUENTES:
@@ -424,7 +449,9 @@ Devuelve JSON:
    {{"narracion": "...", "toma": "pista", "cierre": true}}
  ]
 }}
-El vídeo es una ANIMACIÓN 3D que se genera sola a partir de estas tomas. Cada escena elige una "toma":
+El vídeo es una ANIMACIÓN 3D que se genera sola a partir de estas tomas. Alterna escala y punto de vista según la narración. Si explicas un componente, muéstralo en detalle.
+Vuelve al plano general para mostrar el efecto. Evita repetir la misma toma consecutiva si hay otra
+que ilustre el mismo hecho. Nunca inventes una maniobra para variar el plano. Cada escena elige una "toma":
 - "pista": el aparato parado en la pista y la cámara girando alrededor (presentar el avión).
 - "rodaje": rodando por la pista. "despegue": carrera y despegue. "aterrizaje": aproximación y toma de tierra.
 - "vuelo": en vuelo. params.camara: lateral | persecucion | frontal | abajo | arriba; params.altitud_m opcional.
@@ -807,18 +834,19 @@ def preparar_tareas(g, semilla_base):
     import random
     rnd = random.Random(semilla_base)
     sol = rnd.randint(40, 320)  # cada vídeo con la luz desde otro ángulo
-    previa, camaras = None, ["lateral", "persecucion", "frontal", "abajo", "arriba"]
+    usadas = []
+    camaras = ["lateral", "persecucion", "frontal", "abajo", "arriba"]
     for i, e in enumerate(esc):
         toma = e.get("toma") if e.get("toma") in TOMAS_VALIDAS else "vuelo"
         if g.get("_categoria") == "accidente" and toma == "ala_flujo" and not (e.get("params") or {}).get("perdida"):
             toma = "emergencia" if i > len(esc) // 2 else "vuelo"
-        if toma == previa:  # nunca dos planos iguales seguidos
-            e.setdefault("params", {})["camara"] = rnd.choice(camaras)
-            if toma in ("pista", "cenital", "rayos_x", "globo", "motor"):
-                toma = rnd.choice(["vuelo", "viraje"])
-        previa = toma
-        if toma in ("vuelo", "viraje", "emergencia") and not (e.get("params") or {}).get("camara"):
-            e.setdefault("params", {})["camara"] = rnd.choice(camaras)
+        if toma in ("vuelo", "viraje", "emergencia"):
+            params = dict(e.get("params") or {})
+            disponibles = [c for c in camaras if c not in usadas[-3:]]
+            if params.get("camara") not in disponibles or not usadas:
+                params["camara"] = rnd.choice(disponibles)
+            usadas.append(params["camara"])
+            e["params"] = params
         escv = {"sol": sol}
         escv.update(g.get("escenario") or {})
         escv.update(e.get("escenario") or {})
@@ -973,7 +1001,6 @@ def asegurar_longitud(g, texto, previo=None):
         return previo
     return recortar_o_aceptar(g)
 
-
 def quitar_cifras(g, error):
     """Elimina las frases, tarjetas y rótulos que contienen las cifras que no se han podido verificar."""
     import re
@@ -1035,6 +1062,81 @@ def elegir_plantilla(estado):
     return pl
 
 
+# ---------------------------------------------------------------- Serie por capítulos
+def leer_serie():
+    if SERIE_RUTA.exists():
+        return json.loads(SERIE_RUTA.read_text(encoding="utf-8"))
+    return None
+
+
+def generar_temporada(estado):
+    """Cuando acaba una serie, Gemini prepara la siguiente (20 capítulos) sobre el accidente más pedido
+    o el siguiente de la lista. Si algo falla, no pasa nada: ese día sale un vídeo normal."""
+    hechas = estado.get("series_hechas", [])
+    pedidos = estado.get("pedidos", {})
+    candidatos = [t for t in TEMAS.get("accidente", []) if t["id"] not in hechas]
+    candidatos += [t for t in TEMAS.get("accidente_nuevo", []) if t["id"] not in hechas]
+    preferidos = CFG.get("series_candidatas", [])
+    candidatos.sort(key=lambda t: (-pedidos.get(t["id"], 0), preferidos.index(t["id"]) if t["id"] in preferidos else 99))
+    if not candidatos:
+        return None
+    tema = candidatos[0]
+    texto, _ = reunir_fuentes(tema["fuentes"])
+    if len(texto) < 6000:
+        estado.setdefault("series_hechas", []).append(tema["id"])
+        return None
+    p = f"""Diseña una SERIE de 20 capítulos (un vídeo vertical de 40-60 s por capítulo) para el canal de aviación
+"{CFG['canal']}" sobre: {tema['titulo']}. El narrador es un personaje FICTICIO (un investigador, un controlador o
+un mecánico inventado, con nombre y apellido corrientes) que lo cuenta en primera persona. Los hechos salen SOLO
+de las FUENTES. Respeto total a las víctimas: nada escabroso; ningún capítulo centrado en el momento de las muertes.
+Sin política. Cada capítulo cuenta una sola cosa y termina en suspense. Los últimos capítulos: investigación,
+causas oficiales y qué cambió en la aviación. El capítulo 20 pide en comentarios el accidente de la próxima serie.
+FUENTES:
+{texto[:24000]}
+Devuelve JSON: {{"nombre": "nombre corto de la serie, máx 40 caracteres", "protagonista": "quién es el narrador ficticio, una frase",
+"aeronave": {{"modelo": "uno de: a320, b737, b757, b777, a330, a340, b747, a380, dc10, md80, rj85, atr72, c130, heli_medio, heli_militar"}},
+"capitulos": [{{"titulo": "...", "resumen": "qué hechos cuenta, 1-3 frases", "final": "frase final de suspense"}}]}}"""
+    try:
+        r = bot.gemini(p)
+        caps = [c for c in (r.get("capitulos") or []) if isinstance(c, dict) and c.get("titulo") and c.get("resumen")]
+        if len(caps) < 12:
+            raise ValueError("pocos capítulos")
+        serie = {"id": tema["id"], "nombre": str(r.get("nombre") or tema["titulo"])[:40],
+                 "protagonista": str(r.get("protagonista") or "un investigador de accidentes ficticio"),
+                 "aviso": "Serie basada en hechos reales. El narrador es un personaje ficticio; los hechos son los de la investigación oficial.",
+                 "fuentes": tema["fuentes"], "aeronave": r.get("aeronave") or {}, "capitulos": caps[:20]}
+    except Exception as ex:
+        log("No se pudo preparar la nueva serie:", ex)
+        return None
+    estado["serie_datos"] = serie  # se guarda en el estado (que sí se conserva entre ejecuciones)
+    estado["serie"] = {"id": serie["id"], "capitulo": 1}
+    if tema["id"] not in estado.get("usados", []):
+        estado.setdefault("usados", []).append(tema["id"])
+    log("Nueva serie preparada:", serie["nombre"])
+    return serie
+
+
+def capitulo_de_hoy(estado):
+    """(serie, número) si en este turno toca capítulo de la serie; si no, None."""
+    if turno() != CFG.get("turno_serie", "noche"):
+        return None
+    serie = estado.get("serie_datos") or leer_serie()
+    if serie and serie["id"] in estado.get("series_hechas", []):
+        serie = None
+    est = estado.get("serie") or {}
+    if serie and est.get("id") != serie["id"]:
+        est = estado["serie"] = {"id": serie["id"], "capitulo": 1}
+    if not serie or est.get("capitulo", 1) > len(serie["capitulos"]):
+        if serie and serie["id"] not in estado.get("series_hechas", []):
+            estado.setdefault("series_hechas", []).append(serie["id"])
+        estado.pop("serie_datos", None)
+        serie = generar_temporada(estado)
+        if not serie:
+            return None
+        est = estado["serie"]
+    return serie, est.get("capitulo", 1)
+
+
 def fase_guion():
     """Elige tema, escribe y verifica el guion, genera las voces y la lista de tomas 3D."""
     estado = leer_estado()
@@ -1069,7 +1171,27 @@ def fase_guion():
         registrar_peticiones(estado)
     except Exception as ex:
         log("No se pudieron registrar peticiones:", ex)
+    hoy = None
+    try:
+        hoy = capitulo_de_hoy(estado)
+    except Exception as ex:
+        log("Serie no disponible hoy:", ex)
     for _ in range(4):  # si un tema no tiene fuentes suficientes, se salta y se elige otro
+        if hoy:
+            serie, n = hoy
+            caps = serie["capitulos"]
+            categoria, parte, total = "serie", n, len(caps)
+            tema = {"id": f"{serie['id']}-cap{n:02}", "titulo": f"{serie['nombre']}, capítulo {n}: {caps[n - 1]['titulo']}",
+                    "serie": serie["nombre"], "protagonista": serie["protagonista"], "capitulo": caps[n - 1],
+                    "anterior": caps[n - 2]["resumen"] if n > 1 else "", "fuentes": serie["fuentes"],
+                    "aviso": serie.get("aviso", "")}
+            texto, urls = reunir_fuentes(serie["fuentes"])
+            log(f"Turno {turno()} · SERIE {serie['nombre']} · capítulo {n}/{total}")
+            if len(texto) >= 1500:
+                break
+            log("Fuentes insuficientes para la serie: hoy vídeo normal")
+            hoy = None
+            continue
         categoria, tema, parte, total = elegir(estado)
         log(f"Turno {turno()} · {categoria} · {tema['titulo']} · parte {parte}/{total}")
         refs = tema["partes_fuentes"][parte - 1] if "partes_fuentes" in tema else tema["fuentes"]
@@ -1083,7 +1205,13 @@ def fase_guion():
         raise RuntimeError("No hay fuentes suficientes en varios temas seguidos")
     ultimo = None
     comentarios = []
-    if parte > 1 and (estado.get("pendiente") or {}).get("ig_parte1"):
+    if categoria == "serie" and (estado.get("serie") or {}).get("ig_ultimo"):
+        try:
+            comentarios = leer_comentarios(estado["serie"]["ig_ultimo"])
+            log(f"{len(comentarios)} comentarios del capítulo anterior para el guion")
+        except Exception as ex:
+            log("No se pudieron leer los comentarios del capítulo anterior:", ex)
+    elif parte > 1 and (estado.get("pendiente") or {}).get("ig_parte1"):
         comentarios = leer_comentarios(estado["pendiente"]["ig_parte1"])
         log(f"{len(comentarios)} comentarios de la parte 1 para el guion")
     g = normalizar_guion(escribir_guion(categoria, tema, parte, total, texto, urls, comentarios))
@@ -1119,7 +1247,14 @@ def fase_guion():
     bot.SALIDA.mkdir(exist_ok=True)
     (bot.SALIDA / "guion.json").write_text(json.dumps(g, ensure_ascii=False, indent=2), encoding="utf-8")
     g["_categoria"] = categoria
-    g["_plantilla"] = elegir_plantilla(estado)
+    if categoria == "serie":
+        # la serie siempre con el mismo aspecto y la misma voz: así se reconoce al momento en el feed
+        import montaje3d
+        g["_plantilla"] = dict(montaje3d.PLANTILLAS["archivo"], nombre="archivo", voz=CFG.get("voz_serie", "es-ES-AlvaroNeural"))
+        gancho = re.sub(r"^\s*CAP(ÍTULO|ITULO|\.)?\s*\d+\s*[:.\-]?\s*", "", g.get("gancho") or "", flags=re.I)
+        g["gancho"] = f"CAP. {parte}/{total}: {gancho or tema['capitulo']['titulo']}"
+    else:
+        g["_plantilla"] = elegir_plantilla(estado)
     preparar_tareas(g, abs(hash(tema["id"])) + parte * 1000)
     plan = {"g": g, "categoria": categoria, "tema": tema, "parte": parte, "total": total, "urls": urls, "estado": estado}
     (bot.SALIDA / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
@@ -1295,13 +1430,21 @@ def fase_publicar(dir_frames=None):
     tags_h = " ".join(g.get("hashtags", [])[:8])
     pregunta = g.get("pregunta_comentarios", "")
     fuentes_txt = "\n".join(urls)
+    es_serie = categoria == "serie"
     siguiente = (f"\n▶️ La parte 2, {cuando_siguiente()}. Sigue el canal para no perdértela."
-                 if (total > 1 and parte == 1) else "")
+                 if (total > 1 and parte == 1 and not es_serie) else "")
+    if es_serie:
+        siguiente = (f"\n📖 Capítulo {parte} de {total} de la serie «{tema['serie']}»."
+                     + (f"\n▶️ El capítulo {parte + 1}, mañana a las 20:00 (hora de España). Sigue el canal para no perderte ninguno."
+                        if parte < total else "\n🏁 Último capítulo. ¿Qué accidente quieres en la próxima serie? Escríbelo en comentarios.")
+                     + f"\nℹ️ {tema.get('aviso', '')}")
     descripcion = (f"{g['descripcion']}{siguiente}\n\n💬 {pregunta}\n\n"
-                   f"📚 Fuentes:\n{fuentes_txt}\n\n🔔 Dos vídeos de aviación cada día.\n"
+                   f"📚 Fuentes:\n{fuentes_txt}\n\n🔔 Aviación cada día: vídeos a las 03:00 y 20:00 y carrusel a las 15:00 (hora de España).\n"
                    f"📲 Instagram: {CFG['usuario_instagram']}\n\n{tags_h} {CFG['hashtags']}")
     tags_yt = (g.get("palabras_clave", []) + g.get("tags", []))[:20]
-    anterior = "\n⏪ ¿Te perdiste la parte 1? La tienes justo antes en el perfil." if parte > 1 else ""
+    anterior = "\n⏪ ¿Te perdiste la parte 1? La tienes justo antes en el perfil." if (parte > 1 and not es_serie) else ""
+    if es_serie and parte > 1:
+        anterior = "\n⏪ Los capítulos anteriores, en el perfil (cada noche a las 20:00)."
     caption = (f"{g['titulo_post']}\n\n{g['texto_post']}{siguiente}{anterior}\n\n💬 {pregunta}\n\n"
                f"{'' if especial else '🎬 Recreación en animación 3D' + chr(10) + chr(10)}"
                f"{tags_h} {CFG['hashtags']}")
@@ -1318,7 +1461,14 @@ def fase_publicar(dir_frames=None):
         media_id = bot.subir_instagram(video_url, caption)
         # Parte 2: avisar en la publicación de la parte 1
         p1 = (estado.get("pendiente") or {}).get("ig_parte1")
-        if parte > 1 and p1:
+        if es_serie:
+            p1 = (estado.get("serie") or {}).get("ig_ultimo")
+            if p1 and media_id:
+                try:
+                    bot.comentar_instagram(p1, f"📖 ¡El capítulo {parte} ya está publicado! Lo tienes en el perfil 👉 {CFG['usuario_instagram']}")
+                except Exception as ex:
+                    log("No se pudo comentar el capítulo anterior:", ex)
+        elif parte > 1 and p1:
             try:
                 bot.comentar_instagram(p1, f"🎬 ¡La parte {parte} ya está publicada! La tienes en el perfil 👉 {CFG['usuario_instagram']}")
             except Exception as ex:
@@ -1340,6 +1490,9 @@ def fase_publicar(dir_frames=None):
         estado["publicados"] = estado["publicados"][-200:]
     if especial:
         pass  # no toca la serie pendiente ni la lista de temas usados
+    elif es_serie:
+        estado.setdefault("serie", {})
+        estado["serie"].update({"capitulo": parte + 1, "ig_ultimo": media_id or estado["serie"].get("ig_ultimo")})
     elif parte < total:
         estado["pendiente"] = {"categoria": categoria, "id": tema["id"], "parte": parte + 1, "ig_parte1": media_id}
     else:

@@ -134,36 +134,36 @@
     {
       "manana": "accidente",
       "tarde": "mitos",
-      "noche": "empresas"
-    },
-    {
-      "manana": "aerodinamica",
-      "tarde": "empresas",
       "noche": "accidente"
     },
     {
-      "manana": "legendarios",
-      "tarde": "accidente",
-      "noche": "empresas"
-    },
-    {
       "manana": "accidente",
-      "tarde": "legendarios",
-      "noche": "mitos"
-    },
-    {
-      "manana": "aerodinamica",
-      "tarde": "accidente",
+      "tarde": "empresas",
       "noche": "legendarios"
     },
     {
       "manana": "accidente",
-      "tarde": "aerodinamica",
+      "tarde": "accidente",
+      "noche": "mitos"
+    },
+    {
+      "manana": "legendarios",
+      "tarde": "mitos",
+      "noche": "accidente"
+    },
+    {
+      "manana": "accidente",
+      "tarde": "legendarios",
       "noche": "empresas"
     },
     {
-      "manana": "general",
-      "tarde": "mitos",
+      "manana": "accidente",
+      "tarde": "accidente",
+      "noche": "general"
+    },
+    {
+      "manana": "mitos",
+      "tarde": "general",
       "noche": "accidente"
     }
   ],
@@ -171,5 +171,16 @@
     "es-MX-JorgeNeural",
     "es-ES-AlvaroNeural",
     "es-US-AlonsoNeural"
+  ],
+  "turno_serie": "noche",
+  "voz_serie": "es-ES-AlvaroNeural",
+  "series_candidatas": [
+    "lapa3142",
+    "kal007",
+    "af447",
+    "andes571",
+    "mh370",
+    "jal123",
+    "uberlingen"
   ]
 }
